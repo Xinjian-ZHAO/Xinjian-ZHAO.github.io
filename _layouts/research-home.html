@@ -180,7 +180,7 @@ layout: compress
                 <span class="paper-number" aria-label="Publication {{ forloop.index }}">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
                 <div class="paper-teaser">
                   {% if paper.image %}
-                  <a class="paper-figure-link" href="{{ paper.image | relative_url }}" target="_blank" rel="noopener noreferrer" aria-label="View enlarged figure for {{ paper.title | escape }}">
+                  <a class="paper-figure-link" href="{{ paper.image | relative_url }}" target="_blank" rel="noopener noreferrer" aria-label="View enlarged figure for {{ paper.title | escape }}" title="{% if paper.image_kind == 'concept' %}AI-generated concept illustration{% else %}Framework figure{% endif %} · Click to enlarge">
                     <img src="{{ paper.image | relative_url }}" alt="{{ paper.image_alt | default: paper.teaser_caption | default: paper.title | escape }}" width="{{ paper.image_width | default: 1536 }}" height="{{ paper.image_height | default: 1024 }}" loading="lazy" decoding="async">
                   </a>
                   {% else %}
@@ -189,9 +189,6 @@ layout: compress
                   </div>
                   {% endif %}
                 </div>
-                {% if paper.image %}
-                <p class="paper-figure-caption">{% if paper.image_kind == 'concept' %}Concept illustration{% else %}Framework figure{% endif %}<span aria-hidden="true"> · </span><a href="{{ paper.image | relative_url }}" target="_blank" rel="noopener noreferrer" aria-label="View enlarged figure for {{ paper.title | escape }}">View larger ↗</a></p>
-                {% endif %}
               </div>
 
               <div class="paper-content">
@@ -201,6 +198,9 @@ layout: compress
                   <p class="paper-authors">{{ formatted_authors }}</p>
                   <p class="paper-venue">{% if paper.venue_display %}{% if paper.venue_emphasis %}{% capture emphasized_venue %}<strong><em>{{ paper.venue_emphasis }}</em></strong>{% endcapture %}{{ paper.venue_display | replace: paper.venue_emphasis, emphasized_venue }}{% else %}{{ paper.venue_display }}{% endif %}{% else %}{{ paper.venue_full | default: paper.venue }}{% if paper.venue_abbr %} <strong><em>({{ paper.venue_abbr }})</em></strong>{% endif %}, {{ paper.year }}{% endif %}</p>
                   <div class="paper-links">
+                    {% if paper.image %}
+                    <a class="paper-figure-action" href="{{ paper.image | relative_url }}" target="_blank" rel="noopener noreferrer" title="{% if paper.image_kind == 'concept' %}AI-generated concept illustration, not an original paper figure{% else %}View full-size framework figure{% endif %}">{% if paper.image_kind == 'concept' %}Concept figure{% else %}Figure{% endif %} ↗</a>
+                    {% endif %}
                     {% if paper.links %}
                     {% for item in paper.links %}
                     {% assign paper_url = item.url %}
