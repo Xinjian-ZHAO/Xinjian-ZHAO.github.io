@@ -255,7 +255,7 @@ layout: compress
           <div class="mentorship-list">
             {% for student in research.mentorship.students %}
             <article class="mentorship-item reveal">
-              <p><a href="{{ student.url }}" target="_blank" rel="noopener noreferrer">{{ student.name }}</a> <span>{{ student.period }}</span></p>
+              <p>{% if student.url %}<a class="mentorship-name" href="{{ student.url }}" target="_blank" rel="noopener noreferrer">{{ student.name }}</a>{% else %}<span class="mentorship-name">{{ student.name }}</span>{% endif %} <span class="mentorship-period">{{ student.period }}</span></p>
               <p>{{ student.profile }}</p>
               {% if student.highlights %}
               <p><strong>Achievement:</strong> {{ student.highlights }}</p>

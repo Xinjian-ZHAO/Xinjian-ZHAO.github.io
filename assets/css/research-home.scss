@@ -6,14 +6,15 @@
 :root {
   --bg: #ffffff;
   --surface: #ffffff;
-  --surface-2: #faf8fc;
+  --surface-2: #f3edf7;
   --ink: #29262d;
-  --ink-muted: #706a75;
-  --line: #e5dfe8;
-  --accent: #806a93;
-  --accent-strong: #695579;
-  --accent-soft: #eee8f3;
+  --ink-muted: #514857;
+  --line: #c6b5d2;
+  --accent: #65447c;
+  --accent-strong: #4b2d63;
+  --accent-soft: #ded1e9;
   --highlight: #a52f3d;
+  --venue-ink: #8f263b;
   --name-ink: #171717;
   --radius-lg: 10px;
   --radius-md: 7px;
@@ -463,7 +464,7 @@ button:focus-visible {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: #675079;
+  background: var(--accent);
   transform: skewX(-10deg);
   clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
 }
@@ -524,13 +525,13 @@ button:focus-visible {
 }
 
 .paper-venue {
-  color: var(--highlight);
+  color: var(--venue-ink);
   font-size: var(--paper-meta-size);
   font-weight: 500;
 }
 
 .paper-authors strong,
-.mentorship-item p:first-child a {
+.mentorship-name {
   color: var(--name-ink);
   font-weight: 800;
 }
@@ -600,22 +601,22 @@ a.additional-work-title:hover { color: var(--accent-strong); text-decoration: un
 }
 
 .trajectory-section {
-  --accent: #6b4384;
-  --accent-strong: #56336c;
+  --accent: #65447c;
+  --accent-strong: #4b2d63;
   --ink: #000000;
   --ink-muted: #000000;
-  --line: #c8b8d4;
+  --line: #ab91bc;
   position: relative;
   background: var(--surface);
   border-block: 1px solid var(--line);
 }
 
 .trajectory-tree {
-  --tree-bark: #5c386f;
-  --tree-branch: #79568e;
-  --tree-twig: #ab91bc;
-  --tree-leaf: #e0d0e9;
-  --tree-wash: rgba(128, 106, 147, 0.08);
+  --tree-bark: #4d2e61;
+  --tree-branch: #65427f;
+  --tree-twig: #826292;
+  --tree-leaf: #b99dcb;
+  --tree-wash: rgba(101, 68, 124, 0.14);
   position: relative;
   max-width: 1120px;
   width: 100%;
@@ -1010,7 +1011,7 @@ a.additional-work-title:hover { color: var(--accent-strong); text-decoration: un
 
 .paper-card:target,
 .additional-works li:target {
-  outline: 2px solid rgba(128, 106, 147, 0.34);
+  outline: 2px solid rgba(101, 68, 124, 0.65);
   outline-offset: 4px;
 }
 
@@ -1046,12 +1047,12 @@ a.additional-work-title:hover { color: var(--accent-strong); text-decoration: un
   line-height: 1.45;
 }
 
-.mentorship-item p:first-child a {
+.mentorship-name {
   font-weight: 600;
   text-decoration: none;
 }
 
-.mentorship-item p:first-child span {
+.mentorship-period {
   margin-left: 6px;
   font-size: var(--paper-meta-size);
 }
