@@ -399,12 +399,12 @@ button:focus-visible {
   border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--surface);
-  padding: 16px;
+  padding: 22px;
   display: grid;
-  grid-template-columns: 160px minmax(0, 1fr);
+  grid-template-columns: minmax(280px, 38%) minmax(0, 1fr);
   grid-template-areas: "meta content";
-  gap: 18px;
-  align-items: start;
+  gap: 28px;
+  align-items: center;
 }
 
 .paper-anchor {
@@ -422,23 +422,33 @@ button:focus-visible {
 }
 
 .paper-teaser {
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  min-height: 84px;
-  background: var(--surface-2);
+  border: 0;
+  border-radius: 0;
+  background: #fff;
   overflow: hidden;
 }
 
 .paper-teaser img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: contain;
   display: block;
 }
 
+.paper-figure-link { display: block; }
+.paper-figure-link:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: -2px; }
+.paper-figure-caption {
+  margin: 0;
+  font-size: 0.68rem;
+  line-height: 1.5;
+  color: #555;
+}
+.paper-figure-caption a { color: var(--accent-strong); text-underline-offset: 3px; }
+
 .paper-number {
   display: block;
-  padding: 8px 12px 0;
+  padding: 0;
   color: var(--ink-muted);
   font-size: 0.72rem;
   font-weight: 600;
@@ -463,23 +473,6 @@ button:focus-visible {
   font-weight: 700;
   color: var(--ink);
   max-width: 16ch;
-}
-
-.paper-tags {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.paper-tags li {
-  font-size: 0.76rem;
-  color: var(--accent-strong);
-  background: var(--accent-soft);
-  border-radius: 4px;
-  padding: 2px 7px;
 }
 
 .paper-content {
@@ -1116,7 +1109,8 @@ a.additional-work-title:hover { color: var(--accent-strong); text-decoration: un
 
 @media (max-width: 1120px) {
   .paper-card {
-    grid-template-columns: 140px minmax(0, 1fr);
+    grid-template-columns: minmax(240px, 36%) minmax(0, 1fr);
+    gap: 22px;
   }
 }
 
@@ -1136,44 +1130,6 @@ a.additional-work-title:hover { color: var(--accent-strong); text-decoration: un
     grid-row: 1;
   }
 
-  .paper-card {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "meta" "content";
-  }
-
-  .paper-meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px 12px;
-  }
-
-  .paper-meta .paper-teaser {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 0;
-    border: 0;
-    background: transparent;
-  }
-
-  .paper-number {
-    flex: 0 0 auto;
-    padding: 0;
-  }
-
-  .paper-meta .teaser-fallback {
-    min-height: 0;
-    padding: 0;
-    text-align: left;
-  }
-
-  .paper-meta .teaser-fallback p {
-    max-width: none;
-    color: var(--accent-strong);
-    font-size: 0.84rem;
-  }
-
   .mentorship-list {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1181,6 +1137,13 @@ a.additional-work-title:hover { color: var(--accent-strong); text-decoration: un
 }
 
 @media (max-width: 760px) {
+  .paper-card {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "meta" "content";
+    padding: 18px;
+    gap: 18px;
+  }
+  .paper-meta { width: 100%; max-width: 480px; justify-self: center; }
   body {
     font-size: 16px;
   }

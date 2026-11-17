@@ -73,6 +73,11 @@ research_themes:
 
 papers:
   - id: "latent-jepa"
+    image: "/assets/images/papers/latent-jepa-v1.webp"
+    image_alt: "Latent JEPA framework: future text and molecular representations supervise continuous latent reasoning."
+    image_kind: "framework"
+    image_width: 1867
+    image_height: 1029
     title: "Latent JEPA: Abstract Future Prediction for Latent Reasoning in Chemistry"
     authors: "Xinjian Zhao, Yaoyao Xu, Xuemin Chen, Xiaozhuang Song, Tianshu Yu"
     venue_full: "Preprint"
@@ -87,10 +92,15 @@ papers:
     tags: ["Latent Reasoning", "JEPA", "AI4Science"]
 
   - id: "molemb"
+    image: "/assets/images/papers/molemb-v1.webp"
+    image_alt: "MolEmb framework: molecular views and task instructions adapt an MLLM into a reusable embedding model."
+    image_kind: "framework"
+    image_width: 1823
+    image_height: 1168
     title: "MolEmb: Multimodal Large Language Models Can Be Strong Molecular Embedding Models"
     authors: "Xinjian Zhao, Xiangru Jian, Yaoyao Xu, Xiaozhuang Song, Wei Pang, Lei Bai, Tianshu Yu"
     venue_full: "FM4LS@ICML"
-    venue_display: "Working Paper · FM4LS@ICML 2026"
+    venue_display: "FM4LS@ICML 2026"
     venue_emphasis: "ICML"
     year: 2026
     accent: "#2f6f73"
@@ -106,24 +116,10 @@ papers:
     trajectory_relation: "This work connects my graph representation learning thread with multimodal AI4Science systems."
     tags: ["Molecular ML", "MLLM", "Embedding"]
 
-  - id: "vision-graphs-survey"
-    title: "When Vision Meets Graphs: A Survey on Graph Reasoning and Learning"
-    authors: "Xinjian Zhao, Wei Pang, Zhixuan Yu, Xiangru Jian, Xiaozhuang Song, Yaoyao Xu, Zhongkai Xue, Dingshuo Chen, Shu Wu, Philip Torr, Tianshu Yu"
-    venue_full: "The 35th International Joint Conference on Artificial Intelligence"
-    venue_abbr: "IJCAI"
-    year: 2026
-    accent: "#3b5bdb"
-    teaser_label: "Position"
-    teaser_caption: "Visual intelligence for graph reasoning and learning"
-    links:
-      - label: "Paper"
-        url: "https://arxiv.org/abs/2609.03816"
-    contribution: "We argue that graph images should be first-class model inputs, opening a visual route to graph learning and reasoning."
-    why_it_matters: "It clarifies a forward research agenda and identifies where new benchmarks and models are most needed."
-    trajectory_relation: "This is a synthesis node that integrates observations from multiple branches of my prior work."
-    tags: ["Survey", "Vision", "Graph ML"]
-
   - id: "vision-power"
+    image: "/assets/images/papers/vision-power-v1.webp"
+    image_alt: "Concept illustration comparing local graph message passing with global visual structure."
+    image_kind: "concept"
     title: "The Underappreciated Power of Vision Models for Graph Structural Understanding"
     authors: "Xinjian Zhao, Wei Pang, Zhongkai Xue, Xiangru Jian, Lei Zhang, Yaoyao Xu, Xiaozhuang Song, Shu Wu, Tianshu Yu"
     venue_full: "Conference on Neural Information Processing Systems"
@@ -140,7 +136,30 @@ papers:
     trajectory_relation: "This paper extends the GraphOmni diagnosis into model-side evidence about where structural reasoning emerges."
     tags: ["Vision Models", "Structural Reasoning", "NeurIPS"]
 
+  - id: "vision-graphs-survey"
+    image: "/assets/images/papers/vision-graphs-survey-v1.webp"
+    image_alt: "Concept illustration of graph images supporting reasoning and representation learning."
+    image_kind: "concept"
+    title: "When Vision Meets Graphs: A Survey on Graph Reasoning and Learning"
+    authors: "Xinjian Zhao, Wei Pang, Zhixuan Yu, Xiangru Jian, Xiaozhuang Song, Yaoyao Xu, Zhongkai Xue, Dingshuo Chen, Shu Wu, Philip Torr, Tianshu Yu"
+    venue_full: "The 35th International Joint Conference on Artificial Intelligence"
+    venue_abbr: "IJCAI"
+    year: 2026
+    accent: "#3b5bdb"
+    teaser_label: "Position"
+    teaser_caption: "Visual intelligence for graph reasoning and learning"
+    links:
+      - label: "Paper"
+        url: "https://arxiv.org/abs/2609.03816"
+    contribution: "We argue that graph images should be first-class model inputs, opening a visual route to graph learning and reasoning."
+    why_it_matters: "It clarifies a forward research agenda and identifies where new benchmarks and models are most needed."
+    trajectory_relation: "This is a synthesis node that integrates observations from multiple branches of my prior work."
+    tags: ["Survey", "Vision", "Graph ML"]
+
   - id: "distributional-layouts"
+    image: "/assets/images/papers/distributional-layouts-v1.webp"
+    image_alt: "Concept illustration of physical graph layouts and edge distributions for representation learning."
+    image_kind: "concept"
     title: "Graph Learning with Distributional Edge Layouts"
     authors: "Xinjian Zhao, Chaolong Ying, Yaoyao Xu, Tianshu Yu"
     venue_full: "ACM SIGKDD Conference on Knowledge Discovery and Data Mining"
@@ -158,6 +177,9 @@ papers:
     tags: ["Graph Representation", "Robustness", "KDD"]
 
   - id: "adversarial-curriculum"
+    image: "/assets/images/papers/adversarial-curriculum-v1.webp"
+    image_alt: "Concept illustration of progressively harder graph pairs for contrastive learning."
+    image_kind: "concept"
     title: "Adversarial Curriculum Graph Contrastive Learning with Pair-wise Augmentation"
     authors: "Xinjian Zhao, Liang Zhang, Yang Liu, Ruocheng Guo, Xiangyu Zhao"
     venue_full: "Preprint"
@@ -174,6 +196,9 @@ papers:
     tags: ["Contrastive Learning", "Robustness", "Preprint"]
 
   - id: "embedding-survey"
+    image: "/assets/images/papers/embedding-survey-v1.webp"
+    image_alt: "Concept illustration connecting interaction data, embeddings and recommendation."
+    image_kind: "concept"
     legacy_anchor: "work-embedding-survey"
     title: "Embedding in Recommender Systems: A Survey"
     authors: "Maolin Wang*, Xinjian Zhao*, Wanyu Wang, Sheng Zhang, Jiansheng Li, Bowen Yu, Binhao Wang, Shucheng Zhou, Dawei Yin, Qing Li, Ruocheng Guo, Xiangyu Zhao"
@@ -189,6 +214,9 @@ papers:
     tags: ["Representation Learning", "Recommendation", "Survey"]
 
   - id: "graphomni"
+    image: "/assets/images/papers/graphomni-v1.webp"
+    image_alt: "Concept illustration of graph formats and prompts in a reasoning benchmark."
+    image_kind: "concept"
     title: "GraphOmni: A Comprehensive and Extensible Benchmark Framework for Large Language Models on Graph-theoretic Tasks"
     authors: "Hao Xu*, Xiangru Jian*, Xinjian Zhao*, Wei Pang*, Chao Zhang, Suyuchen Wang, Qixin Zhang, Zhengyuan Dong, Joao Monteiro, Bang Liu, Qiuzhuang Sun, Tianshu Yu"
     venue_full: "International Conference on Learning Representations"
@@ -206,6 +234,9 @@ papers:
     tags: ["LLM", "Graph Reasoning", "Benchmark"]
 
   - id: "spectral-augmentation"
+    image: "/assets/images/papers/spectral-augmentation-v1.webp"
+    image_alt: "Concept illustration comparing spectral changes and edge perturbations for contrastive learning."
+    image_kind: "concept"
     title: "Rethinking Spectral Augmentation for Contrast-based Graph Self-Supervised Learning"
     authors: "Xiangru Jian*, Xinjian Zhao*, Wei Pang*, Chaolong Ying, Yimu Wang, Yaoyao Xu, Tianshu Yu"
     venue_full: "Transactions on Machine Learning Research"
@@ -223,6 +254,9 @@ papers:
     tags: ["Graph SSL", "Spectral Methods", "TMLR"]
 
   - id: "protein-negative-mining"
+    image: "/assets/images/papers/protein-negative-mining-v1.webp"
+    image_alt: "Concept illustration of negative protein pairs guiding representation learning."
+    image_kind: "concept"
     title: "Boosting Protein Language Models with Negative Sample Mining"
     authors: "Yaoyao Xu*, Xinjian Zhao*, Xiaozhuang Song, Benyou Wang, Tianshu Yu"
     venue_full: "European Conference on Machine Learning and Principles and Practice of Knowledge Discovery in Databases"
@@ -240,6 +274,9 @@ papers:
     tags: ["AI4Science", "Protein LM", "ECML-PKDD"]
 
   - id: "forge-manufacturing"
+    image: "/assets/images/papers/forge-manufacturing-v1.webp"
+    image_alt: "Concept illustration of workpiece, surface and assembly evaluation in manufacturing."
+    image_kind: "concept"
     title: "FORGE: Fine-grained Multimodal Evaluation for Manufacturing Scenarios"
     authors: "Xiangru Jian, Hao Xu, Wei Pang, Xinjian Zhao, Chengyu Tao, Qixin Zhang, Xikun Zhang, Chao Zhang, Guanzhi Deng, Alex Xue, Juan Du, Tianshu Yu, Garth Tarr, Linqi Song, Qiuzhuang Sun, Dacheng Tao"
     venue_full: "Findings of the Association for Computational Linguistics: EMNLP 2026"
@@ -260,6 +297,9 @@ papers:
     tags: ["Manufacturing", "MLLM", "Benchmark"]
 
   - id: "persistent-homology-pooling"
+    image: "/assets/images/papers/persistent-homology-pooling-v1.webp"
+    image_alt: "Concept illustration of topological information guiding graph pooling."
+    image_kind: "concept"
     title: "Boosting Graph Pooling with Persistent Homology"
     authors: "Chaolong Ying, Xinjian Zhao, Tianshu Yu"
     venue_full: "Conference on Neural Information Processing Systems"

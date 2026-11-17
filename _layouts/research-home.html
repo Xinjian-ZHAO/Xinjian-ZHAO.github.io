@@ -177,21 +177,21 @@ layout: compress
             <article class="paper-card" id="paper-{{ paper.id }}">
               {% if paper.legacy_anchor %}<span id="{{ paper.legacy_anchor }}" class="paper-anchor" aria-hidden="true"></span>{% endif %}
               <div class="paper-meta">
+                <span class="paper-number" aria-label="Publication {{ forloop.index }}">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
                 <div class="paper-teaser">
-                  <span class="paper-number" aria-label="Publication {{ forloop.index }}">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
                   {% if paper.image %}
-                  <img src="{{ paper.image | relative_url }}" alt="Teaser image for {{ paper.title }}" {% if forloop.index <= 2 %}loading="eager" fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+                  <a class="paper-figure-link" href="{{ paper.image | relative_url }}" target="_blank" rel="noopener noreferrer" aria-label="View enlarged figure for {{ paper.title | escape }}">
+                    <img src="{{ paper.image | relative_url }}" alt="{{ paper.image_alt | default: paper.teaser_caption | default: paper.title | escape }}" width="{{ paper.image_width | default: 1536 }}" height="{{ paper.image_height | default: 1024 }}" loading="lazy" decoding="async">
+                  </a>
                   {% else %}
                   <div class="teaser-fallback">
                     <p>{{ paper.teaser_label }}</p>
                   </div>
                   {% endif %}
                 </div>
-                <ul class="paper-tags">
-                  {% for tag in paper.tags %}
-                  <li>{{ tag }}</li>
-                  {% endfor %}
-                </ul>
+                {% if paper.image %}
+                <p class="paper-figure-caption">{% if paper.image_kind == 'concept' %}Concept illustration{% else %}Framework figure{% endif %}<span aria-hidden="true"> · </span><a href="{{ paper.image | relative_url }}" target="_blank" rel="noopener noreferrer" aria-label="View enlarged figure for {{ paper.title | escape }}">View larger ↗</a></p>
+                {% endif %}
               </div>
 
               <div class="paper-content">
