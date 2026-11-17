@@ -418,7 +418,7 @@ button:focus-visible {
   grid-area: meta;
   min-width: 0;
   display: grid;
-  padding-top: 26px;
+  padding-top: 18px;
   align-content: start;
 }
 
@@ -445,12 +445,12 @@ button:focus-visible {
   display: grid;
   justify-items: center;
   align-content: start;
-  width: 44px;
-  height: 38px;
-  padding: 4px 0 0;
+  width: 36px;
+  height: 30px;
+  padding: 3px 0 0;
   color: #fff;
   font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
-  font-size: 1.05rem;
+  font-size: 0.9rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0;
@@ -586,7 +586,7 @@ button:focus-visible {
 .additional-works ul { margin: 0; padding: 0; list-style: none; }
 .additional-works li {
   display: grid;
-  grid-template-columns: 2.9rem minmax(0, 1fr);
+  grid-template-columns: 2.4rem minmax(0, 1fr);
   gap: 14px;
   padding: 18px 0;
   border-bottom: 1px solid var(--line);
