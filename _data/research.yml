@@ -99,9 +99,9 @@ papers:
     image_height: 1168
     title: "MolEmb: Multimodal Large Language Models Can Be Strong Molecular Embedding Models"
     authors: "Xinjian Zhao, Xiangru Jian, Yaoyao Xu, Xiaozhuang Song, Wei Pang, Lei Bai, Tianshu Yu"
-    venue_full: "FM4LS@ICML"
-    venue_display: "FM4LS@ICML 2026"
-    venue_emphasis: "ICML"
+    venue_full: "FM4LS Workshop at the International Conference on Machine Learning"
+    venue_abbr: "ICML"
+    venue_short: "FM4LS Workshop (ICML)"
     year: 2026
     accent: "#2f6f73"
     teaser_label: "Molecular Embeddings"

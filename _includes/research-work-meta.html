@@ -1,6 +1,6 @@
 {% assign meta_paper = include.paper %}
 {% if meta_paper %}
-  {% assign meta_venue = meta_paper.venue_abbr | default: meta_paper.venue_full | default: meta_paper.venue %}
+  {% assign meta_venue = meta_paper.venue_short | default: meta_paper.venue_abbr | default: meta_paper.venue_full | default: meta_paper.venue %}
   {% assign meta_link = meta_paper.links | first %}
   {% assign meta_url = meta_link.url | default: meta_paper.url %}
   <div class="trajectory-work-meta">
