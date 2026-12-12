@@ -48,9 +48,11 @@ layout: compress
       <section class="hero section" id="hero">
         <div class="container hero-grid">
           <div class="hero-content reveal">
-            <h1>{{ research.profile.name }}</h1>
+            {% assign names = research.profile.name | split: ' (' %}
+            <h1>{{ names.first }} {% if names.size > 1 %}<span lang="zh">{{ names.last | remove: ')' }}</span>{% endif %}</h1>
+            <p class="hero-role">{{ research.profile.current_role }} · {{ cuhksz.short }}</p>
+            <p class="hero-intro hero-intro-main hero-research"><strong>{{ research.profile.one_liner }}</strong> {% for paragraph in research.profile.intro %}{{ paragraph }} {% endfor %}</p>
             <p class="hero-intro hero-intro-main">{{ bio_primary }}{% if research.profile.expected_graduation %} I expect to graduate in {{ research.profile.expected_graduation }}.{% endif %} {{ bio_education }}</p>
-            <p class="hero-intro hero-intro-main hero-research">{{ research.profile.one_liner }} {% for paragraph in research.profile.intro %}{{ paragraph }} {% endfor %}</p>
             {% if research.profile.job_market %}
             <p class="hero-job-market">{{ research.profile.job_market }} <a href="mailto:{{ research.profile.email }}">{{ research.profile.email }}</a></p>
             {% endif %}
@@ -95,7 +97,6 @@ layout: compress
                 {% assign branch_delay = forloop.index0 | times: 120 | plus: 430 %}
                 <section class="trajectory-branch trajectory-branch-{{ branch_index }}" aria-labelledby="trajectory-branch-{{ branch_index }}" style="--branch-delay: {{ branch_delay }}ms">
                   <header class="trajectory-branch-head">
-                    <p class="trajectory-period">{{ branch.period | escape }}</p>
                     <div class="trajectory-branch-title">
                       <svg class="trajectory-icon" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
                         {% if branch.icon == 'structure' %}
@@ -196,24 +197,24 @@ layout: compress
                   <h3>{{ paper.title }}</h3>
                   {% assign formatted_authors = paper.authors | replace: '*', '<span class="equal-marker" aria-label="equal contribution">*</span>' | replace: 'Xinjian Zhao', '<strong>Xinjian Zhao</strong>' %}
                   <p class="paper-authors">{{ formatted_authors }}</p>
-                  <p class="paper-venue">{% if paper.venue_display %}{% if paper.venue_emphasis %}{% capture emphasized_venue %}<strong><em>{{ paper.venue_emphasis }}</em></strong>{% endcapture %}{{ paper.venue_display | replace: paper.venue_emphasis, emphasized_venue }}{% else %}{{ paper.venue_display }}{% endif %}{% else %}{{ paper.venue_full | default: paper.venue }}{% if paper.venue_abbr %} <strong><em>({{ paper.venue_abbr }})</em></strong>{% endif %}, {{ paper.year }}{% endif %}</p>
-                  <div class="paper-links">
-                    {% if paper.image %}
-                    <a class="paper-figure-action" href="{{ paper.image | relative_url }}" target="_blank" rel="noopener noreferrer" title="{% if paper.image_kind == 'concept' %}AI-generated concept illustration, not an original paper figure{% else %}View full-size framework figure{% endif %}">{% if paper.image_kind == 'concept' %}Concept figure{% else %}Figure{% endif %} ↗</a>
-                    {% endif %}
-                    {% if paper.links %}
-                    {% for item in paper.links %}
-                    {% assign paper_url = item.url %}
-                    {% unless paper_url contains '://' %}{% assign paper_url = paper_url | relative_url %}{% endunless %}
-                    <a href="{{ paper_url }}" target="_blank" rel="noopener noreferrer">{{ item.label }}</a>
-                    {% endfor %}
-                    {% else %}
-                    <a href="{{ paper.url }}" target="_blank" rel="noopener noreferrer">Paper</a>
-                    {% endif %}
-                  </div>
+                  <p class="paper-venue{% if paper.venue_full == 'Preprint' %} is-preprint{% endif %}">{% if paper.venue_display %}{% if paper.venue_emphasis %}{% capture emphasized_venue %}<strong><em>{{ paper.venue_emphasis }}</em></strong>{% endcapture %}{{ paper.venue_display | replace: paper.venue_emphasis, emphasized_venue }}{% else %}{{ paper.venue_display }}{% endif %}{% else %}{{ paper.venue_full | default: paper.venue }}{% if paper.venue_abbr %} <strong><em>({{ paper.venue_abbr }})</em></strong>{% endif %}, {{ paper.year }}{% endif %}</p>
                 </header>
 
                 <p class="paper-contribution">{{ paper.contribution }}</p>
+                <div class="paper-links">
+                  {% if paper.links %}
+                  {% for item in paper.links %}
+                  {% assign paper_url = item.url %}
+                  {% unless paper_url contains '://' %}{% assign paper_url = paper_url | relative_url %}{% endunless %}
+                  <a href="{{ paper_url }}" target="_blank" rel="noopener noreferrer">{{ item.label }} ↗</a>
+                  {% endfor %}
+                  {% else %}
+                  <a href="{{ paper.url }}" target="_blank" rel="noopener noreferrer">Paper</a>
+                  {% endif %}
+                  {% if paper.image %}
+                  <a class="paper-figure-action" href="{{ paper.image | relative_url }}" target="_blank" rel="noopener noreferrer" title="{% if paper.image_kind == 'concept' %}AI-generated concept illustration, not an original paper figure{% else %}View full-size framework figure{% endif %}">{% if paper.image_kind == 'concept' %}Concept figure{% else %}Figure{% endif %} ↗</a>
+                  {% endif %}
+                </div>
               </div>
             </article>
             {% endfor %}
@@ -234,7 +235,7 @@ layout: compress
                   {% endif %}
                   {% assign formatted_work_authors = work.authors | replace: '*', '<span class="equal-marker" aria-label="equal contribution">*</span>' | replace: 'Xinjian Zhao', '<strong>Xinjian Zhao</strong>' %}
                   <p class="paper-authors">{{ formatted_work_authors }}</p>
-                  <p class="paper-venue">{{ work.venue }}{% if work.venue_abbr %} <strong><em>({{ work.venue_abbr }})</em></strong>{% endif %}, {{ work.year }}</p>
+                  <p class="paper-venue{% if work.venue == 'Preprint' %} is-preprint{% endif %}">{{ work.venue }}{% if work.venue_abbr %} <strong><em>({{ work.venue_abbr }})</em></strong>{% endif %}, {{ work.year }}</p>
                   {% if work.contribution %}<p class="paper-contribution">{{ work.contribution }}</p>{% endif %}
                 </div>
               </li>
@@ -248,21 +249,24 @@ layout: compress
       <section class="section" id="mentorship">
         <div class="container section-content">
           <div class="section-header reveal compact-header">
-            <p class="eyebrow section-title">Mentorship</p>
+            <h2 class="eyebrow section-title">Mentorship</h2>
           </div>
           <p class="mentorship-note reveal">{{ research.mentorship.note }}</p>
           <p class="mentorship-meta reveal">{{ research.mentorship.students | size }} students mentored</p>
           <div class="mentorship-list">
-            {% for student in research.mentorship.students %}
+            {% for student in research.mentorship.students reversed %}
             <article class="mentorship-item reveal">
-              <p>{% if student.url %}<a class="mentorship-name" href="{{ student.url }}" target="_blank" rel="noopener noreferrer">{{ student.name }}</a>{% else %}<span class="mentorship-name">{{ student.name }}</span>{% endif %} <span class="mentorship-period">{{ student.period }}</span></p>
-              <p>{{ student.profile }}</p>
-              {% if student.highlights %}
-              <p><strong>Achievement:</strong> {{ student.highlights }}</p>
-              {% endif %}
-              {% if student.next %}
-              <p><strong>Next Position:</strong> {{ student.next }}</p>
-              {% endif %}
+              <span class="mentorship-period">{{ student.period }}</span>
+              <div class="mentorship-details">
+                <p>{% if student.url %}<a class="mentorship-name" href="{{ student.url }}" target="_blank" rel="noopener noreferrer">{{ student.name }}</a>{% else %}<span class="mentorship-name">{{ student.name }}</span>{% endif %}</p>
+                <p>{{ student.profile }}</p>
+                {% if student.highlights %}
+                <p><strong>Achievement:</strong> {{ student.highlights }}</p>
+                {% endif %}
+                {% if student.next %}
+                <p><strong>Next Position:</strong> {{ student.next }}</p>
+                {% endif %}
+              </div>
             </article>
             {% endfor %}
           </div>
@@ -272,7 +276,7 @@ layout: compress
       <section class="section alt" id="contact">
         <div class="container section-content">
           <div class="section-header reveal compact-header">
-            <p class="eyebrow">Contact</p>
+            <h2 class="eyebrow section-title">Contact</h2>
           </div>
           <p class="contact-note reveal">{{ research.contact.note }}</p>
           {% if research.contact.email %}
