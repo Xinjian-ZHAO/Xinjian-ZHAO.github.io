@@ -50,7 +50,7 @@ hero_links:
 
 about:
   bio:
-    - "At The Chinese University of Hong Kong, Shenzhen, I am advised by <a href=\"https://mypage.cuhk.edu.cn/academics/yutianshu/\" target=\"_blank\" rel=\"noopener noreferrer\">Prof. Tianshu Yu</a>. I was a visiting student at the Institute of Automation, Chinese Academy of Sciences, hosted by <a href=\"https://people.ucas.ac.cn/~shuwu\" target=\"_blank\" rel=\"noopener noreferrer\">Prof. Shu Wu</a>, and a research intern at Shanghai Artificial Intelligence Laboratory."
+    - "At The Chinese University of Hong Kong, Shenzhen, I am fortunate to work under the guidance of <a href=\"https://mypage.cuhk.edu.cn/academics/yutianshu/\" target=\"_blank\" rel=\"noopener noreferrer\">Prof. Tianshu Yu</a>, and I am deeply grateful for his mentorship and support. My doctoral research began with graph representation learning and now explores how models use visual and molecular information to reason about complex structures. I have also worked as a research intern at Shanghai Artificial Intelligence Laboratory and as a visiting student at the Institute of Automation, Chinese Academy of Sciences, hosted by <a href=\"https://people.ucas.ac.cn/~shuwu\" target=\"_blank\" rel=\"noopener noreferrer\">Prof. Shu Wu</a>."
     - "Before my PhD, I completed an M.S. in Data Science at City University of Hong Kong under the supervision of <a href=\"https://rguo12.github.io/\" target=\"_blank\" rel=\"noopener noreferrer\">Prof. Ruocheng Guo</a> and a B.S. in Computer Science at Shandong University under the supervision of <a href=\"https://xuemengsong.github.io/\" target=\"_blank\" rel=\"noopener noreferrer\">Prof. Xuemeng Song</a>."
 
 research_themes:
@@ -117,8 +117,8 @@ papers:
     tags: ["Molecular ML", "MLLM", "Embedding"]
 
   - id: "vision-power"
-    image: "/assets/images/papers/vision-power-v1.webp"
-    image_alt: "Concept illustration comparing local graph message passing with global visual structure."
+    image: "/assets/images/papers/vision-power-v2.webp"
+    image_alt: "Small and large graphs share the same global pattern of two dense communities connected by a single bridge."
     image_kind: "concept"
     title: "The Underappreciated Power of Vision Models for Graph Structural Understanding"
     authors: "Xinjian Zhao, Wei Pang, Zhongkai Xue, Xiangru Jian, Lei Zhang, Yaoyao Xu, Xiaozhuang Song, Shu Wu, Tianshu Yu"
@@ -131,7 +131,7 @@ papers:
     links:
       - label: "Paper"
         url: "https://arxiv.org/pdf/2510.24788"
-    contribution: "Graph learning need not start with message passing: vision models can compete with GNNs simply by looking at rendered graphs."
+    contribution: "Inspired by how scientists read graph drawings, we first show that vision models can learn to recognize global structure from images alone. We then introduce GraphAbstract, a challenging benchmark grounded in graph theory, and show that these models generalize to much larger graphs."
     why_it_matters: "It opens a practical route to leverage mature vision architectures for graph reasoning tasks."
     trajectory_relation: "This paper extends the GraphOmni diagnosis into model-side evidence about where structural reasoning emerges."
     tags: ["Vision Models", "Structural Reasoning", "NeurIPS"]
@@ -331,7 +331,7 @@ trajectory:
           one_line: "Structural representations from physical response distributions."
         - paper_id: "vision-power"
           label: "Vision Models / GraphAbstract"
-          one_line: "Understanding graph structure through visual perception."
+          one_line: "Can visual intelligence recognize graph structure across scales?"
         - paper_id: "spectral-augmentation"
           label: "Spectral Augmentation Revisited"
           one_line: "Understanding what makes contrastive representations effective."
