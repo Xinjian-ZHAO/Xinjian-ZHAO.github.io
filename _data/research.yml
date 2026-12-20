@@ -157,9 +157,9 @@ papers:
     tags: ["Survey", "Vision", "Graph ML"]
 
   - id: "distributional-layouts"
-    image: "/assets/images/papers/distributional-layouts-v2.webp"
-    image_alt: "Concept illustration of physical graph layouts and edge distributions for representation learning."
-    image_kind: "concept"
+    image: "/assets/images/papers/distributional-layouts.svg"
+    image_alt: "1-WL cannot distinguish bicyclopentyl from decalin. Across 50 DEL layouts per graph, their graph total weight distributions peak near 0.39 and 0.52, respectively, in the first comparison of Figure 2."
+    image_kind: "result"
     title: "Graph Learning with Distributional Edge Layouts"
     authors: "Xinjian Zhao, Chaolong Ying, Yaoyao Xu, Tianshu Yu"
     venue_full: "ACM SIGKDD Conference on Knowledge Discovery and Data Mining"
@@ -171,14 +171,14 @@ papers:
     links:
       - label: "Paper"
         url: "https://arxiv.org/abs/2402.16402"
-    contribution: "Represent graphs through their responses to physical simulation, using layout distributions to distinguish challenging structures and strengthen graph learning."
+    contribution: "Decalin and bicyclopentyl look identical to 1-WL, yet their physical layouts reveal different edge-length distributions. DEL turns these differences into features for graph neural networks."
     why_it_matters: "Many real data pipelines induce imperfect graphs; distributional layouts make methods less brittle in those settings."
     trajectory_relation: "This is a core branch in my trajectory on robust graph representation under imperfect structure."
     tags: ["Graph Representation", "Robustness", "KDD"]
 
   - id: "adversarial-curriculum"
     image: "/assets/images/papers/adversarial-curriculum.svg"
-    image_alt: "An anchor graph and three illustrative negatives with three, two, and one missing edges, shown with dashed lines."
+    image_alt: "The positive mirror keeps edge a–b while the negative mirror drops it. The curriculum raises augmentation difficulty, and Hard ACL selects samples between two loss thresholds."
     image_kind: "concept"
     title: "Adversarial Curriculum Graph Contrastive Learning with Pair-wise Augmentation"
     authors: "Xinjian Zhao, Liang Zhang, Yang Liu, Ruocheng Guo, Xiangyu Zhao"
@@ -190,14 +190,14 @@ papers:
     links:
       - label: "Paper"
         url: "https://arxiv.org/abs/2402.10468"
-    contribution: "Make graph contrastive learning progressively harder—and more effective—by jointly controlling augmentation and sample difficulty."
+    contribution: "ACGCL builds positive and negative views by copying connections from node pairs with similar features and matching or differing labels. Its curriculum raises the difficulty over time and reweights samples by loss."
     why_it_matters: "It offers a practical recipe for making graph contrastive methods less fragile."
     trajectory_relation: "This paper marks an early stage of my long-term branch on robustness-aware representation learning."
     tags: ["Contrastive Learning", "Robustness", "Preprint"]
 
   - id: "embedding-survey"
     image: "/assets/images/papers/embedding-survey.svg"
-    image_alt: "User 1 chose D, A, then C. A matrix and a graph record the same choices while a sequence preserves their order."
+    image_alt: "Shopper A viewed a backpack, a water bottle and a tent. A question mark in the interaction matrix and a dashed link in the user–item graph mark a camping lantern as a recommendation, not a past interaction."
     image_kind: "concept"
     legacy_anchor: "work-embedding-survey"
     title: "Embedding in Recommender Systems: A Survey"
@@ -210,7 +210,7 @@ papers:
     links:
       - label: "Paper"
         url: "https://arxiv.org/pdf/2310.18608.pdf"
-    contribution: "We map the embedding design space behind recommender systems, connecting representation choices to the learning pipelines they support."
+    contribution: "A matrix records who chose what, a sequence preserves order, and a graph connects people through shared choices. We survey how recommender systems turn these signals into user and item embeddings."
     tags: ["Representation Learning", "Recommendation", "Survey"]
 
   - id: "graphomni"
@@ -332,7 +332,7 @@ trajectory:
       nodes:
         - paper_id: "distributional-layouts"
           label: "DEL"
-          one_line: "Using physical layouts to encode graph structure."
+          one_line: "Can physical layouts distinguish graphs that 1-WL cannot?"
         - paper_id: "vision-power"
           label: "Vision Models / GraphAbstract"
           one_line: "Can visual intelligence recognize graph structure across scales?"

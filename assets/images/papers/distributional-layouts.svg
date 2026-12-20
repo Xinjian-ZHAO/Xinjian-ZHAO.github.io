@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="1024" viewBox="0 0 600 400" role="img" aria-labelledby="title desc">
+  <title id="title">Can physical layouts break a 1-WL tie?</title>
+  <desc id="desc">Bicyclopentyl and decalin each have ten vertices and eleven edges. With uniform node features, 1-WL cannot distinguish them. DEL samples physical layouts for each graph. The plotted graph total weight densities from 50 layouts per graph peak near 0.39 and 0.52, respectively. Layout coordinates and density traces are adapted from the first comparison in Zhao et al., arXiv:2402.16402v1, Figure 2.</desc>
+  <defs>
+    <style>
+      text { font: 22px Arial, sans-serif; text-anchor: middle; fill: #233849 }
+      .head { font-weight: bold; font-size: 22px }
+      .orange { fill: #b04113; font-weight: bold }
+      .green { fill: #006d65; font-weight: bold }
+    </style>
+    <radialGradient id="copper" cx=".32" cy=".25" r=".78">
+      <stop stop-color="#ffe5a4"/><stop offset=".45" stop-color="#f17731"/><stop offset="1" stop-color="#a93912"/>
+    </radialGradient>
+    <radialGradient id="jade" cx=".32" cy=".25" r=".78">
+      <stop stop-color="#c9fff1"/><stop offset=".45" stop-color="#14a794"/><stop offset="1" stop-color="#04675d"/>
+    </radialGradient>
+    <marker id="atom" viewBox="-7 -7 14 14" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse">
+      <circle r="6.1" fill="#344e5e" stroke="white" stroke-width="1.5"/>
+    </marker>
+    <path id="arrow" d="M0 0H30 M21 -8 30 0 21 8" stroke="#647583" stroke-width="3.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <path id="coil" d="M0 0H6L8 -3.1 11 3.1 14 -3.1 17 3.1 20 -3.1 23 3.1 26 -3.1 29 0H36" stroke="#46596c" stroke-width="2.5" stroke-linejoin="round" fill="none"/>
+    <!-- First-column KDE traces from Fig. 2, replotted on common GTW and density scales. -->
+    <path id="bicyclopentyl" d="M362.4,304.9 364.8,303.8 366.6,302.3 368.4,300.0 369.6,297.9 371.5,293.6 372.7,289.9 375.1,279.9 377.5,266.0 379.9,248.3 387.2,182.5 389.6,163.3 391.4,152.2 392.6,146.9 393.8,143.3 394.4,142.2 395.0,141.5 395.7,141.3 396.3,141.5 397.5,143.1 399.3,148.2 401.7,158.7 406.5,184.1 409.0,195.3 412.0,206.2 415.0,213.6 418.0,218.4 423.5,225.0 426.5,229.2 438.0,249.5 441.0,254.0 446.5,261.2 449.5,265.8 453.1,272.7 461.6,291.0 464.0,295.3 465.8,298.0 468.8,301.4 470.7,302.8 472.5,303.9 476.1,305.2 482.2,306.0"/>
+    <path id="decalin" d="M398.6,305.9 406.6,305.5 412.8,304.5 418.1,302.7 423.4,299.8 428.7,295.9 434.9,290.1 441.1,283.0 446.4,275.7 450.0,270.0 453.5,263.3 457.1,255.3 459.7,248.2 464.1,234.1 473.0,200.6 475.7,191.4 477.4,186.3 479.2,182.0 481.0,178.9 482.7,176.9 484.5,176.2 486.3,176.7 488.1,178.4 489.8,181.1 491.6,184.8 495.1,194.4 504.0,223.1 509.3,238.4 512.0,244.8 515.5,252.2 518.2,257.0 521.7,262.5 543.0,290.8 547.4,296.0 550.9,299.3 555.4,302.4 558.0,303.6 560.7,304.5 566.0,305.5 574.0,306.0"/>
+  </defs>
+  <rect width="600" height="400" fill="white"/>
+  <text x="300" y="33" style="font-weight:bold;font-size:28px">Can physical layouts break a 1-WL tie?</text>
+  <text x="76" y="78" class="head">Input graphs</text>
+  <text x="251" y="78" class="head">DEL layouts</text>
+  <text x="467" y="78" class="head">50 samples each</text>
+  <!-- Same two carbon skeletons as the cut-structure example in vision-power.svg. -->
+  <g transform="translate(76 146)" fill="#fff2db" stroke="#526577" stroke-width="3.7" marker-start="url(#atom)" marker-mid="url(#atom)">
+    <path d="M-19 0 -39 -35 -66 -18 -66 18 -39 35Z"/>
+    <path d="M19 0 39 -35 66 -18 66 18 39 35Z"/>
+  </g>
+  <path d="M57 146H95" stroke="#d54b16" stroke-width="6"/>
+  <g fill="#feb74f" stroke="#b43e11" stroke-width="2.6">
+    <circle cx="57" cy="146" r="7"/><circle cx="95" cy="146" r="7"/>
+  </g>
+  <g transform="translate(76 305)">
+    <path d="M0 -19 -33 -38 -66 -19 -66 19 -33 38 0 19 33 38 66 19 66 -19 33 -38Z" fill="#dff3ee" stroke="#526577" stroke-width="3.7" marker-start="url(#atom)" marker-mid="url(#atom)"/>
+    <path d="M0 -13V13" stroke="#526577" stroke-width="3.7"/>
+  </g>
+  <use href="#arrow" x="152" y="146"/>
+  <use href="#arrow" x="152" y="305"/>
+  <g transform="translate(252 146)">
+      <use href="#coil" transform="translate(39.3 3.9) rotate(40.16) scale(0.6978 1)"/>
+      <use href="#coil" transform="translate(39.3 3.9) rotate(167.70) scale(0.6909 1)"/>
+      <use href="#coil" transform="translate(58.5 20.1) rotate(101.77) scale(0.8172 1)"/>
+      <use href="#coil" transform="translate(52.5 48.9) rotate(-156.97) scale(0.6248 1)"/>
+      <use href="#coil" transform="translate(31.8 40.1) rotate(-118.53) scale(0.9770 1)"/>
+      <use href="#coil" transform="translate(15 9.2) rotate(-148.12) scale(0.9781 1)"/>
+      <use href="#coil" transform="translate(-14.9 -9.4) rotate(167.74) scale(0.6936 1)"/>
+      <use href="#coil" transform="translate(-14.9 -9.4) rotate(-118.75) scale(0.9759 1)"/>
+      <use href="#coil" transform="translate(-39.3 -4.1) rotate(-140.02) scale(0.6960 1)"/>
+      <use href="#coil" transform="translate(-58.5 -20.2) rotate(-78.19) scale(0.8145 1)"/>
+      <use href="#coil" transform="translate(-52.5 -48.9) rotate(22.80) scale(0.6237 1)"/>
+      <g fill="url(#copper)" stroke="#fff" stroke-width="1.3">
+        <circle cx="39.3" cy="3.9" r="6.6"/>
+        <circle cx="58.5" cy="20.1" r="6.6"/>
+        <circle cx="15" cy="9.2" r="6.6"/>
+        <circle cx="52.5" cy="48.9" r="6.6"/>
+        <circle cx="31.8" cy="40.1" r="6.6"/>
+        <circle cx="-14.9" cy="-9.4" r="6.6"/>
+        <circle cx="-39.3" cy="-4.1" r="6.6"/>
+        <circle cx="-31.8" cy="-40.2" r="6.6"/>
+        <circle cx="-58.5" cy="-20.2" r="6.6"/>
+        <circle cx="-52.5" cy="-48.9" r="6.6"/>
+      </g>
+  </g>
+  <g transform="translate(252 305)">
+      <use href="#coil" transform="translate(0.9 36.1) rotate(157.28) scale(0.9637 1)"/>
+      <use href="#coil" transform="translate(0.9 36.1) rotate(-60.46) scale(0.8844 1)"/>
+      <use href="#coil" transform="translate(-31.1 49.5) rotate(-153.02) scale(0.8510 1)"/>
+      <use href="#coil" transform="translate(-58.4 35.6) rotate(-70.48) scale(0.7398 1)"/>
+      <use href="#coil" transform="translate(-49.5 10.5) rotate(-29.45) scale(1.0622 1)"/>
+      <use href="#coil" transform="translate(-16.2 -8.3) rotate(26.98) scale(1.0224 1)"/>
+      <use href="#coil" transform="translate(-16.2 -8.3) rotate(-61.00) scale(0.8766 1)"/>
+      <use href="#coil" transform="translate(16.6 8.4) rotate(-29.78) scale(1.0626 1)"/>
+      <use href="#coil" transform="translate(-0.9 -35.9) rotate(-23.16) scale(0.9607 1)"/>
+      <use href="#coil" transform="translate(30.9 -49.5) rotate(26.48) scale(0.8534 1)"/>
+      <use href="#coil" transform="translate(58.4 -35.8) rotate(108.84) scale(0.7396 1)"/>
+      <g fill="url(#jade)" stroke="#fff" stroke-width="1.3">
+        <circle cx="0.9" cy="36.1" r="6.6"/>
+        <circle cx="-31.1" cy="49.5" r="6.6"/>
+        <circle cx="16.6" cy="8.4" r="6.6"/>
+        <circle cx="-58.4" cy="35.6" r="6.6"/>
+        <circle cx="-49.5" cy="10.5" r="6.6"/>
+        <circle cx="-16.2" cy="-8.3" r="6.6"/>
+        <circle cx="-0.9" cy="-35.9" r="6.6"/>
+        <circle cx="49.8" cy="-10.6" r="6.6"/>
+        <circle cx="30.9" cy="-49.5" r="6.6"/>
+        <circle cx="58.4" cy="-35.8" r="6.6"/>
+      </g>
+  </g>
+  <text x="163" y="224" class="orange">Bicyclopentyl</text>
+  <text x="163" y="384" class="green">Decalin</text>
+  <path d="M14 244H314" stroke="#d9e1e5" stroke-width="2"/>
+  <g stroke-linejoin="round" stroke-linecap="round" stroke-width="4">
+    <use href="#bicyclopentyl" fill="#eb7418" fill-opacity=".24" stroke="#cc541c"/>
+    <use href="#decalin" fill="#149780" fill-opacity=".23" stroke="#007b70"/>
+  </g>
+  <path d="M396 141V306" stroke="#b04113" stroke-dasharray="6 5" stroke-width="2"/>
+  <path d="M484.5 176V306" stroke="#006d65" stroke-dasharray="6 5" stroke-width="2"/>
+  <text class="orange" x="396" y="126">0.39</text>
+  <text class="green" x="487" y="161">0.52</text>
+  <path d="M348 110V306H591 M369 306V314 M474 306V314 M579 306V314" fill="none" stroke-width="2.4" stroke="#536475"/>
+  <text transform="translate(337 210) rotate(-90)" style="font-size:18px">Density</text>
+  <g>
+    <text x="369" y="338" style="font-size:19px">0.35</text>
+    <text x="474" y="338" style="font-size:19px">0.50</text>
+    <text x="578" y="338" style="font-size:19px">0.65</text>
+  </g>
+  <text x="470" y="384" class="head">Graph total weight</text>
+</svg>

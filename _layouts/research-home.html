@@ -198,6 +198,9 @@ layout: compress
               {% assign figure_label = 'Concept figure' %}
               {% assign figure_description = 'AI-generated concept illustration' %}
               {% if paper.image contains '.svg' %}{% assign figure_description = 'Concept diagram' %}{% endif %}
+            {% elsif paper.image_kind == 'result' %}
+              {% assign figure_label = 'Results' %}
+              {% assign figure_description = 'Results replotted from the paper' %}
             {% elsif paper.image_kind == 'theorem' %}
               {% assign figure_label = 'Theorem 1' %}
               {% assign figure_description = 'Theorem 1: InfoNCE Loss Bounds (arXiv, p. 5)' %}

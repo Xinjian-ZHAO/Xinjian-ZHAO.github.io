@@ -1,8 +1,8 @@
 Publication illustrations — December 21, 2026
 
-The twelve thumbnail links come from _data/research.yml. Five are original
-SVG diagrams, four are WebP concept illustrations, two are paper frameworks,
-and one is a theorem excerpt. Concept figures illustrate ideas, not results.
+The twelve thumbnail links come from _data/research.yml. Five are SVG
+concept diagrams, one is a replotted SVG result, three are WebP concept
+illustrations, two are paper frameworks, and one is a theorem excerpt.
 
 Paper excerpt:
 spectral-theorem.png
@@ -10,6 +10,21 @@ spectral-theorem.png
   https://arxiv.org/pdf/2405.19600v2#page=5
   Render the PDF rectangle (103,421)–(509,584) pt measured from the top left
   at 4 pixels/point. No text or math is retyped.
+
+Replotted result:
+distributional-layouts.svg
+  Zhao et al., Graph Learning with Distributional Edge Layouts, Section 4.5,
+  Figure 2 (first column of density plots), arXiv:2402.16402v1, page 6.
+  https://arxiv.org/pdf/2402.16402v1#page=6
+  Bicyclopentyl (two five-cycles with a bridge) and decalin (two six-cycles
+  with a shared edge) reuse the cut-structure example from vision-power.svg.
+  The input diagrams highlight the cut structure for the reader; colors are
+  not initial features for 1-WL. Spring drawings use the paper's layout
+  coordinates. Both KDE traces come from the vector paths in Figure 2, not
+  a rerun or generated samples. Map each panel's ticks back to graph total
+  weight (GTW, Eq. 13) and density before overlaying them. SVG coordinates
+  are x = 348 + 700 * (GTW - 0.32), y = 306 - 10.65 * density. The labeled
+  modes (0.39, 0.52) are specific to those two 50-layout samples.
 
 SVG examples:
 vision-power.svg
@@ -26,10 +41,16 @@ vision-power.svg
 vision-graphs-survey.svg
   Recognizing a carboxyl group in benzoic acid and a bridge in a network.
 adversarial-curriculum.svg
-  Dashed lines are absent edges. The edit counts illustrate increasing
-  negative-sample similarity and are not the training objective.
+  Adapted from Fig. 2 of https://arxiv.org/pdf/2402.10468#page=4.
+  The connected positive mirror pair c–d retains a–b. The negative mirror
+  pair e–f is not connected, so the dashed a–b is absent. The lower panels
+  illustrate the pacing schedule (Eq. 22) and hard loss window (Eq. 29),
+  not observed training data. The paper also describes a soft ACL variant.
 embedding-survey.svg
-  User 1's interactions (D, A, C) are shown in three encodings.
+  Illustrative shopping example for the survey's three input formats.
+  A views a backpack, bottle, then tent. B views a backpack, tent and lamp.
+  C views a bottle and boot. The A–lamp link is a recommendation, not an
+  observed interaction. The question mark and dashed edge encode this.
 graphomni.svg
   One undirected graph in three formats. The two shortest paths from B to D
   go through A and C respectively.
@@ -40,7 +61,7 @@ latent-jepa-v1.webp
 molemb-v1.webp
   figure_local/demo_framework (1).pdf, page 1
 
-The four WebP concept figures were generated with the built-in image_gen
+The three WebP concept figures were generated with the built-in image_gen
 tool. Prompts are in overview-prompts.json, keyed by WebP filename without
 the extension. Earlier drafts are also listed.
 In the original generation-prompts.json, del and survey correspond to

@@ -1,56 +1,89 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1536" height="1024" viewBox="0 0 600 400" role="img" aria-labelledby="title desc">
-  <title id="title">A curriculum of increasingly similar negative samples</title>
-  <desc id="desc">In this toy example, the top graph has three extra edges across the hexagon. The negative examples below differ from it by three, two, then one missing edge. Dashes show what is missing, not actual edges. This illustrates the idea of controlling difficulty, not the algorithm's scoring rule.</desc>
+  <title id="title">One edge, two mirror graphs, an evolving curriculum</title>
+  <desc id="desc">In Figure 2 of Zhao et al., the same-label mirror pair c and d is connected, so the positive graph retains edge a–b. The negative mirror pair e and f is disconnected, so the negative graph drops a–b. Training increases the augmentation difficulty. Hard ACL keeps examples between two loss thresholds, excluding both extremes. The lower panels are schematic.</desc>
   <defs>
-    <g id="ring" stroke="#254254" stroke-width="4" fill="none">
-      <path d="M-68 0 -34 -58 34 -58 68 0 34 58 -34 58Z"/>
-    </g>
-    <g id="nodes" fill="#254254" stroke="white" stroke-width="2">
-      <circle cx="-68" r="9"/><circle cx="-34" cy="-58" r="9"/>
-      <circle cx="34" cy="-58" r="9"/><circle cx="68" r="9"/>
-      <circle cx="34" cy="58" r="9"/><circle cx="-34" cy="58" r="9"/>
-    </g>
     <style>
-      text { font: 22px Arial, sans-serif; fill: #243b4c }
-      .present { stroke: #127a77; stroke-width: 5 }
-      .missing { stroke: #d6502d; stroke-width: 4; stroke-dasharray: 8 6 }
-      .bold { font-weight: bold }
+      text { font: 22px Arial, sans-serif; text-anchor: middle; fill: #243844 }
+      .head { font-size: 23px; font-weight: bold }
+      .keep { fill: #007162; font-weight: bold }
+      .drop { fill: #b53a1b; font-weight: bold }
+      .edge { fill: none; stroke: #67798a; stroke-width: 3.4; stroke-linejoin: round }
+      .label { fill: white; font-size: 22px; font-weight: bold }
+      .small { font-size: 20px }
     </style>
+    <!-- Fix the positions and classes across all three graphs (paper, Fig. 2). -->
+    <g id="nodes" stroke="white" stroke-width="2">
+      <g fill="#27689d">
+        <circle cx="-53" cy="-35" r="9"/><circle cx="-42" cy="2" r="9"/>
+        <circle cx="-72" cy="30" r="9"/><circle cx="39" r="9"/>
+        <circle cx="18" cy="-32" r="15"/>
+      </g>
+      <g fill="#018375">
+        <circle cx="71" cy="29" r="9"/><circle cx="20" cy="63" r="9"/>
+        <circle cx="-9" cy="23" r="15"/>
+      </g>
+      <g fill="#b13d74">
+        <circle cx="-12" cy="-63" r="9"/><circle cx="67" cy="-41" r="9"/>
+        <circle cx="-37" cy="63" r="9"/>
+      </g>
+      <g stroke="none">
+        <text class="label" x="18" y="-25">a</text>
+        <text class="label" x="-9" y="30">b</text>
+      </g>
+    </g>
+    <path id="common" d="M-53 -35 -42 2 M18 -32 39 0 71 29 M-9 23 20 63" class="edge"/>
+    <path id="arrow" d="M-14 0H14 M5 -8 14 0 5 8" fill="none" stroke="#526575" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
   </defs>
   <rect width="600" height="400" fill="white"/>
-  <g transform="translate(102 88)">
-    <use href="#ring"/>
-    <path class="present" d="M-68 0H68 M-34 -58 34 58 M34 -58 -34 58"/>
+  <text x="94" y="29" class="head keep">Positive mirror</text>
+  <text x="300" y="29" class="head">Original graph</text>
+  <text x="506" y="29" class="head drop">Negative mirror</text>
+  <g transform="translate(300 114)">
+    <use href="#common"/>
+    <path class="edge" d="M18 -32 -12 -63 -42 2 -72 30 -37 63 20 63 M-12 -63 67 -41"/>
+    <path d="M18 -32 -9 23" stroke="#233647" stroke-width="7"/>
     <use href="#nodes"/>
   </g>
-  <g transform="translate(207 0)">
-    <text y="56" class="bold" style="font-size:27px">Which negative looks</text>
-    <text y="90" class="bold" style="font-size:27px">most like the anchor?</text>
-    <path class="missing" d="M0 132H55"/>
-    <text x="69" y="139" style="fill:#a63219">Missing edge</text>
-  </g>
-  <path d="M18 175H582" stroke="#d8e1e5" stroke-width="2"/>
-  <g transform="translate(95 260)">
-    <use href="#ring"/>
-    <path class="missing" d="M-68 0H68 M-34 -58 34 58 M34 -58 -34 58"/>
+  <use href="#arrow" transform="translate(197 111) scale(-1 1)"/>
+  <use href="#arrow" x="403" y="111"/>
+  <g transform="translate(94 114)">
+    <use href="#common"/>
+    <path class="edge" d="M-42 2 -72 30 -53 -35 18 -32 M-37 63 -12 -63 67 -41 M20 63 71 29"/>
+    <path d="M18 -32 -9 23" stroke="#008473" stroke-width="9"/>
     <use href="#nodes"/>
   </g>
-  <g transform="translate(300 260)">
-    <use href="#ring"/>
-    <path class="missing" d="M-34 -58 34 58 M34 -58 -34 58"/>
-    <path class="present" d="M-68 0H68"/>
+  <g transform="translate(506 114)">
+    <use href="#common"/>
+    <path class="edge" d="M-42 2 -12 -63 18 -32 M67 -41 39 0 20 63 -37 63 -9 23 M-72 30 -37 63"/>
+    <path d="M18 -32 -9 23" stroke="#d14b21" stroke-width="6" stroke-dasharray="7 5" stroke-dashoffset="-3"/>
     <use href="#nodes"/>
   </g>
-  <g transform="translate(505 260)">
-    <use href="#ring"/>
-    <path class="missing" d="M34 -58 -34 58"/>
-    <path class="present" d="M-68 0H68 M-34 -58 34 58"/>
-    <use href="#nodes"/>
+  <text x="94" y="214" class="keep">Keep a–b</text>
+  <text x="300" y="214">Target edge</text>
+  <text x="506" y="214" class="drop">Drop a–b</text>
+  <path d="M11 233H589 M300 249V389" fill="none" stroke="#d6dfe4" stroke-width="2"/>
+  <text x="148" y="266" class="head">Raise the difficulty</text>
+  <text x="455" y="266" class="head">Hard ACL by loss</text>
+  <!-- Pacing schedule (Eq. 22) and hard sample-selection window (Eq. 29). -->
+  <g transform="translate(20 290)">
+    <path d="M0 47 200 3H253V62H0Z" fill="#e1edf7"/>
+    <path d="M0 47 200 3H253" fill="none" stroke="#27689d" stroke-width="4.5" stroke-linejoin="round"/>
+    <g fill="#27689d" stroke="white" stroke-width="2">
+      <circle cy="47" r="6.5"/><circle cx="100" cy="25" r="6.5"/><circle cx="200" cy="3" r="6.5"/>
+    </g>
+    <text x="29" y="27" class="small">Easy</text>
+    <text x="222" y="40" class="small">Hard</text>
+    <path d="M0 63H256 M246 55 256 63 246 71" fill="none" stroke="#546878" stroke-width="3" stroke-linejoin="round"/>
+    <text x="129" y="98" class="small">Training time</text>
   </g>
-  <g text-anchor="middle" class="bold">
-    <text x="95" y="361">3 edits</text>
-    <text x="300" y="361">2 edits</text>
-    <text x="505" y="361">1 edit</text>
+  <g transform="translate(319 285)">
+    <rect x="89" y="0" width="86" height="68" fill="#dbf4ea"/>
+    <path d="M89 0V68 M175 0V68" stroke="#007162" stroke-dasharray="5 4" stroke-width="2.5"/>
+    <path d="M14 68V59 M35 68V54 M56 68V49 M77 68V45 M188 68V18 M209 68V13 M230 68V8 M251 68V3" stroke="#a4b1bd" stroke-width="13"/>
+    <path d="M100 68V39 M121 68V34 M142 68V29 M163 68V23" stroke="#008473" stroke-width="13"/>
+    <path d="M0 68H266" stroke="#546878" stroke-width="2.5"/>
+    <text x="41" y="103" class="small">Too easy</text>
+    <text x="132" y="103" class="keep">Keep</text>
+    <text x="223" y="103" class="small">Too hard</text>
   </g>
-  <path d="M100 383H500 M488 374 500 383 488 392" fill="none" stroke="#6c8490" stroke-width="3" stroke-linejoin="round"/>
 </svg>

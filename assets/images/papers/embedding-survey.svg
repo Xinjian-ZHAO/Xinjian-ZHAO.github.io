@@ -1,54 +1,130 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1536" height="1024" viewBox="0 0 600 400" role="img" aria-labelledby="title desc">
-  <title id="title">Three ways to encode the same interactions</title>
-  <desc id="desc">User 1 selected D, A and C, in that order. The highlighted matrix row and graph edges preserve the items, while the sequence also preserves their order. Different encoders use these views to learn user and item embeddings for ranking.</desc>
+  <title id="title">What should the store recommend next?</title>
+  <desc id="desc">Shopper A viewed a backpack, a water bottle and a tent, in that order. The matrix and bipartite graph show the same observations for three shoppers. A lantern is a suggested next item, shown by a question mark and a dashed link, not a past interaction. This shopping example illustrates the survey, not an experimental result.</desc>
   <defs>
     <style>
-      text { font: 22px Arial, sans-serif; text-anchor: middle; fill: #293441 }
-      .head { font-weight: bold; font-size: 23px }
-      .key { fill: #aa341d; font-weight: bold }
-      .white { fill: white; font-weight: bold }
+      text { font: 22px Arial, sans-serif; fill: #263948; text-anchor: middle }
+      .head { font-size: 23px; font-weight: bold }
+      .gold { fill: #a44e07; font-weight: bold }
+      .user { fill: white; font-weight: bold; font-size: 20px }
     </style>
-    <g id="vector">
-      <rect width="23" height="33" fill="#9e3421"/><rect x="25" width="23" height="33" fill="#f2b570"/>
-      <rect x="50" width="23" height="33" fill="#b6d4d9"/><rect x="75" width="23" height="33" fill="#286479"/>
+    <!-- Original product symbols, reused in the sequence, matrix and graph. -->
+    <g id="pack" stroke="#743c25" stroke-width="3" stroke-linejoin="round">
+      <path d="M-10 -30V-36Q-10 -43 0 -43Q10 -43 10 -36V-30" fill="none"/>
+      <rect x="-34" y="-1" width="68" height="34" rx="8" fill="#c55225"/>
+      <rect x="-27" y="-35" width="54" height="74" rx="13" fill="#ee7e33"/>
+      <path d="M-27 22Q-18 29 0 29T27 22V29Q26 39 13 39H-13Q-27 39 -27 28Z" fill="#9b4c2d" stroke="none"/>
+      <path d="M-27 -12Q-35 -36 -13 -36H13Q35 -36 27 -12L15 -4H-15Z" fill="#ffad4d"/>
+      <path d="M-15 -33H16" stroke="#ffdb88" stroke-linecap="round"/>
+      <rect x="-20" y="6" width="40" height="25" rx="6" fill="#ffb451"/>
+      <path d="M-18 14H18 M8 14V20"/>
+      <path d="M-15 -15V1 M15 -15V1" stroke-width="6"/>
+      <path d="M-18 -9H-12 M12 -9H18" stroke="#ffe7aa" stroke-width="4"/>
     </g>
+    <g id="bottle" stroke="#174c5d" stroke-width="3.4" stroke-linejoin="round">
+      <path d="M-12 -26 -20 -17V29Q-20 39 -10 39H10Q20 39 20 29V-17L12 -26Z" fill="#4fc1cd"/>
+      <path d="M10 -23 16 -15V28Q16 36 8 36H-5Q6 33 6 25V-14Z" fill="#15899c" stroke="none"/>
+      <path d="M-11 -11V25" stroke="#c7f4ef" stroke-width="5" stroke-linecap="round"/>
+      <path d="M-20 -2H20V20H-20Z" fill="#fff1cf"/>
+      <path d="M-11 13 -2 2 3 8 6 6 12 13Z" fill="#197a80" stroke="none"/>
+      <path d="M12 -35Q32 -43 29 -25Q28 -15 17 -19" fill="none"/>
+      <rect x="-16" y="-40" width="32" height="14" rx="4" fill="#225369"/>
+      <path d="M-10 -36H4" stroke="#6795a2" stroke-linecap="round"/>
+    </g>
+    <g id="tent" stroke="#195645" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M-45 25 -24 -17 14 -30 46 23 5 35Z" fill="#76bf8c"/>
+      <path d="M-45 25 -24 -17 14 -30 -9 13Z" fill="#a2dc96"/>
+      <path d="M-9 13 14 -30 46 23 5 35Z" fill="#267e66"/>
+      <path d="M-45 25 -9 13 5 35Z" fill="#55a977"/>
+      <path d="M-43 26 -9 13 17 -31 44 23" fill="none" stroke="#154f48"/>
+      <path d="M-6 15 15 -20 32 27 5 35Z" fill="#ffe3a3"/>
+      <path d="M13 -11 23 29 5 34 -3 20Z" fill="#143f44" stroke="none"/>
+      <path d="M-31 21 -13 16 3 -20" stroke="#effabc" fill="none"/>
+      <path d="M-27 -21 -22 -15M17 -36 11 -25M10 -35 19 -23" stroke-width="3.4"/>
+    </g>
+    <g id="lamp" stroke="#764219" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M-23 1Q-34 -24 -12 -35Q0 -46 12 -35Q34 -24 23 1" fill="none"/>
+      <path d="M-16 -17 -22 14 -14 26H14L22 14 16 -17Z" fill="#ffe07b"/>
+      <path d="M0 -9Q-11 7 -9 13Q-8 20 0 20Q10 18 8 10Z" fill="#fffcef" stroke="none"/>
+      <rect x="-9" y="-32" width="18" height="10" rx="3" fill="#c85a25"/>
+      <path d="M-23 -13Q-22 -21 -10 -24H10Q22 -21 23 -13Z M-18 23H18L23 36Q0 41 -23 36Z" fill="#ea762c"/>
+      <path d="M-22 -9 -26 12 -16 25M22 -9 26 12 16 25" fill="none"/>
+      <path d="M-11 30H6" stroke="#ffc36a"/>
+    </g>
+    <g id="boot" stroke="#503329" stroke-width="4" stroke-linejoin="round">
+      <path d="M-34 -26H-2L3 -4Q12 9 29 10Q41 12 41 27H-37Z" fill="#b67c47"/>
+      <rect x="-38" y="-33" width="39" height="13" rx="4" fill="#694534"/>
+      <path d="M-16 -18 -8 4 6 10 M-14 -8 2 -12 M-10 0 7 -4" fill="none" stroke="#fce0a9"/>
+      <path d="M-38 24H42L40 35H2L-6 32H-36Z" fill="#4a4d50"/>
+    </g>
+    <path id="next" d="M-17 0H17 M8 -8 17 0 8 8" stroke="#5c727c" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
   </defs>
   <rect width="600" height="400" fill="white"/>
-  <text x="300" y="39" style="font-size:28px;font-weight:bold">One history, three representations</text>
-  <g transform="translate(45 133)">
-    <text x="17 51 85 119" y="-12">ABCD</text>
-    <text x="-21" y="25" class="key">1</text>
-    <text x="-21" y="59">2</text><text x="-21" y="93">3</text>
-    <rect width="136" height="102" fill="#ebeef1"/>
-    <path fill="#c24420" d="M0 0H34V34H0Z M68 0H136V34H68Z"/>
-    <path fill="#38677c" d="M0 34H34V68H0Z M102 34H136V68H102Z M34 68H102V102H34Z"/>
-    <path d="M34 0V102 M68 0V102 M102 0V102 M0 34H136 M0 68H136" fill="none" stroke="white" stroke-width="3"/>
+  <text class="head" x="200" y="31">Shopping sequence</text>
+  <text class="head gold" x="507" y="31">Recommended</text>
+  <circle cx="34" cy="88" r="16" fill="#087369"/><text x="34" y="95" class="user">A</text>
+  <use href="#pack" transform="translate(106 88) scale(1)"/>
+  <use href="#next" x="167" y="88"/>
+  <use href="#bottle" transform="translate(219 88) scale(1)"/>
+  <use href="#next" x="275" y="88"/>
+  <use href="#tent" transform="translate(349 86) scale(1.12)"/>
+  <path d="M413 88H453" stroke="#a6530f" stroke-dasharray="7 5" stroke-width="4"/>
+  <path d="M443 80 453 88 443 96" fill="none" stroke="#a6530f" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="506" cy="87" r="45" fill="#fff2cc"/>
+  <use href="#lamp" transform="translate(506 88) scale(1.04)"/>
+  <path d="M12 139H588 M303 151V333 M12 345H588" fill="none" stroke="#dce3e6" stroke-width="2"/>
+  <text class="head" x="150" y="166">Interaction matrix</text>
+  <text class="head" x="452" y="166">User–item graph</text>
+  <g id="matrix">
+    <use href="#pack" transform="translate(81 196) scale(0.43)"/>
+    <use href="#bottle" transform="translate(126 196) scale(0.43)"/>
+    <use href="#tent" transform="translate(171 196) scale(0.43)"/>
+    <use href="#lamp" transform="translate(216 196) scale(0.43)"/>
+    <use href="#boot" transform="translate(261 196) scale(0.43)"/>
+    <circle cx="34" cy="238" r="16" fill="#087369"/><text x="34" y="245" class="user">A</text>
+    <circle cx="34" cy="274" r="16" fill="#65778b"/><text x="34" y="281" class="user">B</text>
+    <circle cx="34" cy="310" r="16" fill="#65778b"/><text x="34" y="317" class="user">C</text>
+    <rect x="61" y="223" width="40" height="30" rx="4" fill="#087369"/>
+    <rect x="106" y="223" width="40" height="30" rx="4" fill="#087369"/>
+    <rect x="151" y="223" width="40" height="30" rx="4" fill="#087369"/>
+    <rect x="196" y="223" width="40" height="30" rx="4" fill="#fff4ce" stroke="#bd640a" stroke-width="2.8" stroke-dasharray="6 3"/>
+    <rect x="241" y="223" width="40" height="30" rx="4" fill="#e5ecef"/>
+    <rect x="61" y="259" width="40" height="30" rx="4" fill="#65778b"/>
+    <rect x="106" y="259" width="40" height="30" rx="4" fill="#e5ecef"/>
+    <rect x="151" y="259" width="40" height="30" rx="4" fill="#65778b"/>
+    <rect x="196" y="259" width="40" height="30" rx="4" fill="#65778b"/>
+    <rect x="241" y="259" width="40" height="30" rx="4" fill="#e5ecef"/>
+    <rect x="61" y="295" width="40" height="30" rx="4" fill="#e5ecef"/>
+    <rect x="106" y="295" width="40" height="30" rx="4" fill="#65778b"/>
+    <rect x="151" y="295" width="40" height="30" rx="4" fill="#e5ecef"/>
+    <rect x="196" y="295" width="40" height="30" rx="4" fill="#e5ecef"/>
+    <rect x="241" y="295" width="40" height="30" rx="4" fill="#65778b"/>
+    <text x="216" y="246" class="gold">?</text>
   </g>
-  <text x="300" y="123" class="key">User 1</text>
-  <path d="M245 179H269 M261 171 269 179 261 187 M330 179H354 M346 171 354 179 346 187" fill="none" stroke="#99472b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-  <g fill="#c24420">
-    <circle cx="219" cy="179" r="22"/><circle cx="300" cy="179" r="22"/><circle cx="381" cy="179" r="22"/>
+  <g id="graph">
+    <path d="M553 197 570 303" stroke="#65778b" stroke-width="3"/>
+    <path d="M553 197 396 303" stroke="#65778b" stroke-width="3"/>
+    <path d="M453 197 512 303" stroke="#65778b" stroke-width="3"/>
+    <path d="M453 197 454 303" stroke="#65778b" stroke-width="3"/>
+    <path d="M453 197 338 303" stroke="#65778b" stroke-width="3"/>
+    <path d="M350 197 512 303" stroke="#bc5c08" stroke-dasharray="8 6" stroke-width="4"/>
+    <path d="M350 197 454 303" stroke="#087369" stroke-width="4"/>
+    <path d="M350 197 396 303" stroke="#087369" stroke-width="4"/>
+    <path d="M350 197 338 303" stroke="#087369" stroke-width="4"/>
+    <circle cx="350" cy="197" r="16" fill="#087369"/><text x="350" y="204" class="user">A</text>
+    <circle cx="453" cy="197" r="16" fill="#65778b"/><text x="453" y="204" class="user">B</text>
+    <circle cx="553" cy="197" r="16" fill="#65778b"/><text x="553" y="204" class="user">C</text>
+    <use href="#pack" transform="translate(338 311) scale(0.49)"/>
+    <use href="#bottle" transform="translate(396 311) scale(0.49)"/>
+    <use href="#tent" transform="translate(454 311) scale(0.49)"/>
+    <use href="#lamp" transform="translate(512 311) scale(0.49)"/>
+    <use href="#boot" transform="translate(570 311) scale(0.49)"/>
   </g>
-  <text x="219 300 381" y="187" class="white">DAC</text>
-  <g transform="translate(448 99)">
-    <path d="M0 75 111 0 M0 75 111 150 M0 135 111 50 M0 135 111 100" stroke="#6793a3" stroke-width="3"/>
-    <path d="M0 15 111 0 M0 15 111 100 M0 15 111 150" stroke="#c24420" stroke-width="5"/>
-    <g fill="#38677c" stroke="white" stroke-width="2">
-      <circle cy="15" r="20" fill="#c24420"/>
-      <circle cy="75" r="20"/><circle cy="135" r="20"/>
-      <circle cx="111" r="19"/><circle cx="111" cy="50" r="19"/>
-      <circle cx="111" cy="100" r="19"/><circle cx="111" cy="150" r="19"/>
-    </g>
-    <text y="23" class="white">1</text><text y="83" class="white">2</text><text y="143" class="white">3</text>
-    <text x="111" y="8" class="white">A</text><text x="111" y="58" class="white">B</text>
-    <text x="111" y="108" class="white">C</text><text x="111" y="158" class="white">D</text>
+  <g transform="translate(34 360)">
+    <rect width="19" height="31" fill="#146b69"/><rect x="21" width="19" height="31" fill="#60b6aa"/>
+    <rect x="42" width="19" height="31" fill="#f5cc82"/><rect x="63" width="19" height="31" fill="#df732d"/>
   </g>
-  <text x="103" y="300" class="head">Matrix</text>
-  <text x="300" y="300" class="head">Sequence</text>
-  <text x="499" y="300" class="head">Graph</text>
-  <path d="M15 324H585" stroke="#dce2e5" stroke-width="2"/>
-  <use href="#vector" x="27" y="349"/>
-  <text x="219" y="373" class="head">Embeddings</text>
-  <path d="M313 365H364 M354 355 364 365 354 375" fill="none" stroke="#526275" stroke-width="3" stroke-linejoin="round"/>
-  <text x="481" y="373" class="head">Rank candidates</text>
+  <text x="243" y="384" class="head">Learn embeddings</text>
+  <use href="#next" x="381" y="376"/>
+  <text x="492" y="384" class="head">Rank items</text>
 </svg>
