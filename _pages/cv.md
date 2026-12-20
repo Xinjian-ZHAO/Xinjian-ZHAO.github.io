@@ -9,7 +9,9 @@ redirect_from:
 ---
 
 {{ site.data.research.profile.current_role }} at {{ site.data.research.profile.affiliation }}.
+{% if site.data.research.profile.expected_graduation %}
 Expected graduation: **{{ site.data.research.profile.expected_graduation }}**.
+{% endif %}
 
 [Download English CV (PDF)]({{ '/files/Xinjian_Zhao_CV.pdf' | relative_url }})
 

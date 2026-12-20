@@ -1,7 +1,7 @@
 profile:
   name: "Xinjian Zhao (赵鑫鉴)"
   current_role: "Fourth-year PhD student in Computer Science"
-  expected_graduation: "October 2027"
+  # expected_graduation: "October 2027"
   affiliation: "The Chinese University of Hong Kong, Shenzhen"
   advisor: "Advised by Prof. Tianshu Yu"
   advisor_name: "Prof. Tianshu Yu"
@@ -11,7 +11,7 @@ profile:
     - "I study how generative models learn useful representations and how those representations guide reasoning and generation, with applications in AI for Science and beyond."
   location: "Shenzhen, China"
   email: "xinjianzhao1@link.cuhk.edu.cn"
-  job_market: "I am seeking postdoctoral opportunities. Please feel free to reach out."
+  # job_market: "I am seeking postdoctoral opportunities. Please feel free to reach out."
 
 institutions:
   cuhksz:
@@ -454,7 +454,8 @@ additional_works:
     contribution: "Generate new atoms and bond edits jointly, without fixing molecular graph size or prescribing an edit sequence."
 
 contact:
-  note: "I welcome conversations about postdoctoral opportunities and research collaborations. Please contact me by email."
+  # note: "I welcome conversations about postdoctoral opportunities and research collaborations. Please contact me by email."
+  note: "Feel free to email me about research collaborations."
   email: "xinjianzhao1@link.cuhk.edu.cn"
   links:
     - label: "Download CV"
