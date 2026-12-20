@@ -138,7 +138,7 @@ papers:
 
   - id: "vision-graphs-survey"
     image: "/assets/images/papers/vision-graphs-survey.svg"
-    image_alt: "Two graph images reveal a carboxyl group in benzoic acid and a bridge joining two network communities."
+    image_alt: "A chemist spots the carboxyl group in benzoic acid. A social scientist spots the single tie connecting two communities."
     image_kind: "concept"
     title: "When Vision Meets Graphs: A Survey on Graph Reasoning and Learning"
     authors: "Xinjian Zhao, Wei Pang, Zhixuan Yu, Xiangru Jian, Xiaozhuang Song, Yaoyao Xu, Zhongkai Xue, Dingshuo Chen, Shu Wu, Philip Torr, Tianshu Yu"
@@ -151,7 +151,7 @@ papers:
     links:
       - label: "Paper"
         url: "https://arxiv.org/abs/2609.03816"
-    contribution: "We argue that graph images should be first-class model inputs, opening a visual route to graph learning and reasoning."
+    contribution: "Chemists spot functional groups in molecular drawings, and social scientists trace ties between communities in network diagrams. We survey how vision models can learn and reason from the same visual cues."
     why_it_matters: "It clarifies a forward research agenda and identifies where new benchmarks and models are most needed."
     trajectory_relation: "This is a synthesis node that integrates observations from multiple branches of my prior work."
     tags: ["Survey", "Vision", "Graph ML"]
@@ -194,24 +194,6 @@ papers:
     why_it_matters: "It offers a practical recipe for making graph contrastive methods less fragile."
     trajectory_relation: "This paper marks an early stage of my long-term branch on robustness-aware representation learning."
     tags: ["Contrastive Learning", "Robustness", "Preprint"]
-
-  - id: "embedding-survey"
-    image: "/assets/images/papers/embedding-survey.svg"
-    image_alt: "Shopper A viewed a backpack, a water bottle and a tent. A question mark in the interaction matrix and a dashed link in the user–item graph mark a camping lantern as a recommendation, not a past interaction."
-    image_kind: "concept"
-    legacy_anchor: "work-embedding-survey"
-    title: "Embedding in Recommender Systems: A Survey"
-    authors: "Maolin Wang*, Xinjian Zhao*, Wanyu Wang, Sheng Zhang, Jiansheng Li, Bowen Yu, Binhao Wang, Shucheng Zhou, Dawei Yin, Qing Li, Ruocheng Guo, Xiangyu Zhao"
-    venue_full: "ACM Transactions on Information Systems"
-    venue_abbr: "TOIS"
-    year: 2026
-    accent: "#806a93"
-    teaser_label: "Representation in Recommendation"
-    links:
-      - label: "Paper"
-        url: "https://arxiv.org/pdf/2310.18608.pdf"
-    contribution: "A matrix records who chose what, a sequence preserves order, and a graph connects people through shared choices. We survey how recommender systems turn these signals into user and item embeddings."
-    tags: ["Representation Learning", "Recommendation", "Survey"]
 
   - id: "graphomni"
     image: "/assets/images/papers/graphomni.svg"
@@ -277,6 +259,44 @@ papers:
     trajectory_relation: "This is a cross-domain branch showing how my graph learning principles scale into AI4Science."
     tags: ["AI4Science", "Protein LM", "ECML-PKDD"]
 
+  - id: "persistent-homology-pooling"
+    image: "/assets/images/papers/persistent-homology-pooling-v2.webp"
+    image_alt: "Concept illustration of topological information guiding graph pooling."
+    image_kind: "concept"
+    title: "Boosting Graph Pooling with Persistent Homology"
+    authors: "Chaolong Ying, Xinjian Zhao, Tianshu Yu"
+    venue_full: "Conference on Neural Information Processing Systems"
+    venue_abbr: "NeurIPS"
+    year: 2024
+    accent: "#d9480f"
+    teaser_label: "Topological Priors"
+    teaser_caption: "Persistent homology for graph pooling"
+    links:
+      - label: "Paper"
+        url: "https://arxiv.org/pdf/2402.16346"
+    contribution: "Graph pooling should preserve topology, not just shrink graphs; persistent homology guides what survives coarsening."
+    why_it_matters: "It advances pooling from heuristic compression toward structure-preserving abstraction."
+    trajectory_relation: "This work anchors my trajectory on injecting geometric/topological priors into representation pipelines."
+    tags: ["Topology", "Graph Pooling", "NeurIPS"]
+
+  - id: "embedding-survey"
+    image: "/assets/images/papers/embedding-survey.svg"
+    image_alt: "Shopper A viewed a backpack, a water bottle and a tent. A question mark in the interaction matrix and a dashed link in the user–item graph mark a camping lantern as a recommendation, not a past interaction."
+    image_kind: "concept"
+    legacy_anchor: "work-embedding-survey"
+    title: "Embedding in Recommender Systems: A Survey"
+    authors: "Maolin Wang*, Xinjian Zhao*, Wanyu Wang, Sheng Zhang, Jiansheng Li, Bowen Yu, Binhao Wang, Shucheng Zhou, Dawei Yin, Qing Li, Ruocheng Guo, Xiangyu Zhao"
+    venue_full: "ACM Transactions on Information Systems"
+    venue_abbr: "TOIS"
+    year: 2026
+    accent: "#806a93"
+    teaser_label: "Representation in Recommendation"
+    links:
+      - label: "Paper"
+        url: "https://arxiv.org/pdf/2310.18608.pdf"
+    contribution: "A matrix records who chose what, a sequence preserves order, and a graph connects people through shared choices. We survey how recommender systems turn these signals into user and item embeddings."
+    tags: ["Representation Learning", "Recommendation", "Survey"]
+
   - id: "forge-manufacturing"
     image: "/assets/images/papers/forge-manufacturing-v2.webp"
     image_alt: "Concept illustration of workpiece, surface and assembly evaluation in manufacturing."
@@ -299,26 +319,6 @@ papers:
     why_it_matters: "It provides a realistic evaluation and adaptation pathway for multimodal models in industrial environments."
     trajectory_relation: "This work extends my interest in graph-augmented intelligence and structured evaluation into high-value manufacturing scenarios."
     tags: ["Manufacturing", "MLLM", "Benchmark"]
-
-  - id: "persistent-homology-pooling"
-    image: "/assets/images/papers/persistent-homology-pooling-v2.webp"
-    image_alt: "Concept illustration of topological information guiding graph pooling."
-    image_kind: "concept"
-    title: "Boosting Graph Pooling with Persistent Homology"
-    authors: "Chaolong Ying, Xinjian Zhao, Tianshu Yu"
-    venue_full: "Conference on Neural Information Processing Systems"
-    venue_abbr: "NeurIPS"
-    year: 2024
-    accent: "#d9480f"
-    teaser_label: "Topological Priors"
-    teaser_caption: "Persistent homology for graph pooling"
-    links:
-      - label: "Paper"
-        url: "https://arxiv.org/pdf/2402.16346"
-    contribution: "Graph pooling should preserve topology, not just shrink graphs; persistent homology guides what survives coarsening."
-    why_it_matters: "It advances pooling from heuristic compression toward structure-preserving abstraction."
-    trajectory_relation: "This work anchors my trajectory on injecting geometric/topological priors into representation pipelines."
-    tags: ["Topology", "Graph Pooling", "NeurIPS"]
 
 trajectory:
   trunk:

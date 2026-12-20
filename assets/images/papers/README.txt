@@ -39,7 +39,8 @@ vision-power.svg
   The latter two examples are also discussed on slide 11 of the local
   Oral-Xinjian-Zhao presentation. Colors are annotations, not node inputs.
 vision-graphs-survey.svg
-  Recognizing a carboxyl group in benzoic acid and a bridge in a network.
+  A chemist identifies the carboxyl group in benzoic acid. A social scientist
+  identifies the single tie linking two communities. Rust marks both cues.
 adversarial-curriculum.svg
   Adapted from Fig. 2 of https://arxiv.org/pdf/2402.10468#page=4.
   The connected positive mirror pair c–d retains a–b. The negative mirror
@@ -50,7 +51,7 @@ embedding-survey.svg
   Illustrative shopping example for the survey's three input formats.
   A views a backpack, bottle, then tent. B views a backpack, tent and lamp.
   C views a bottle and boot. The A–lamp link is a recommendation, not an
-  observed interaction. The question mark and dashed edge encode this.
+  observed interaction. The amber question mark and dashed edge encode this.
 graphomni.svg
   One undirected graph in three formats. The two shortest paths from B to D
   go through A and C respectively.
