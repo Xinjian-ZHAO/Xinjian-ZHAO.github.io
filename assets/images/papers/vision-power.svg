@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="1024" viewBox="0 0 600 400" role="img" aria-labelledby="title desc">
+  <title id="title">What can a graph drawing reveal?</title>
+  <desc id="desc">Left: the 1-WL test cannot tell a six-cycle from two triangles with uniform node features. Center: a bridge and two cut vertices disappear under rewiring, after Zhang et al., ICLR 2023, Figure 2d. Right: two cycles are separate or fused, inspired by the Necklaces dataset of Horn et al., ICLR 2022, Figure 1b. Colors are explanatory annotations, not input features. These are motivating examples, not GraphAbstract results.</desc>
+  <defs>
+    <marker id="green" viewBox="-9 -9 18 18" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse">
+      <circle r="7.8" fill="#08796e" stroke="white" stroke-width="1.8"/>
+    </marker>
+    <marker id="slate" viewBox="-8 -8 16 16" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse">
+      <circle r="6.6" fill="#304457" stroke="white" stroke-width="1.6"/>
+    </marker>
+    <marker id="berry" viewBox="-7 -7 14 14" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse">
+      <circle r="5.5" fill="#713867" stroke="white" stroke-width="1.4"/>
+    </marker>
+    <style>
+      text { font-family: Arial, sans-serif; text-anchor: middle; font-size: 21px; fill: #293444 }
+      .head { font-weight: bold; font-size: 22px }
+      .graph { stroke-width: 4; stroke-linejoin: round; stroke-linecap: round }
+    </style>
+  </defs>
+  <rect width="600" height="400" fill="white"/>
+  <text x="300" y="30" style="font-size:27px;font-weight:bold">What can vision see that GNNs may miss?</text>
+  <path d="M194 58V385M404 58V385" stroke="#dce2e5" stroke-width="1.7"/>
+  <g transform="translate(94 0)">
+    <text class="head" y="80" style="fill:#08796e">1-WL test</text>
+    <g class="graph" stroke="#159382" fill="#d8f4ec" marker-start="url(#green)" marker-mid="url(#green)">
+      <path d="M-55 149 -28 103 28 103 55 149 28 195 -28 195Z"/>
+      <path d="M-44 259 -7 329 -81 329Z"/>
+      <path d="M44 259 81 329 7 329Z"/>
+    </g>
+    <text y="228">One cycle</text>
+    <text y="378">Two triangles</text>
+  </g>
+  <g transform="translate(299 0)">
+    <text class="head" y="80" style="fill:#b3421f">Cut structure</text>
+    <g class="graph" fill="none" stroke="#536779" marker-start="url(#slate)" marker-mid="url(#slate)">
+      <path d="M-25 149 -51 107 -85 125 -85 173 -51 191Z"/>
+      <path d="M25 149 51 107 85 125 85 173 51 191Z"/>
+      <path d="M0 273 -41 250 -82 273 -82 321 -41 344 0 321 41 344 82 321 82 273 41 250Z"/>
+    </g>
+    <path d="M-25 149H25" stroke="#e14a1d" stroke-width="8"/>
+    <g fill="#ffb346" stroke="#b13212" stroke-width="3.5">
+      <circle cx="-25" cy="149" r="9"/>
+      <circle cx="25" cy="149" r="9"/>
+    </g>
+    <path d="M0 281V313" stroke="#536779" stroke-width="4"/>
+    <text y="228" style="font-size:20px">Bridge + 2 cut nodes</text>
+    <text y="378">Neither</text>
+  </g>
+  <g transform="translate(503 0)">
+    <text class="head" y="80" style="fill:#80396d">TOGL · Necklaces</text>
+    <g class="graph" stroke="#91477d">
+      <path d="M-84 150H84 M-36 150 -58 109 -13 109Z M36 150 13 191 58 191Z" fill="#fbd9e9"/>
+      <path d="M-84 297H84 M-36 297 -22 252 22 252 36 297 22 342 -22 342Z" fill="#fbd9e9"/>
+      <path d="M-36 297H36" stroke="#e36b26" stroke-width="6"/>
+    </g>
+    <g fill="none" marker-start="url(#berry)" marker-mid="url(#berry)" marker-end="url(#berry)">
+      <path d="M-84 150H-72 -60 -48 -36 -18 0 18 36 52 68 84 M-58 109H-13 M13 191H58"/>
+      <path d="M-84 297H-72 -60 -48 -36 -12 12 36 48 60 72 84 M-22 252H22 M-22 342H22"/>
+    </g>
+    <text y="228">Separate cycles</text>
+    <text y="378">Fused cycles</text>
+  </g>
+</svg>

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="1024" viewBox="0 0 600 400" role="img" aria-labelledby="title desc">
+  <title id="title">Three ways to encode the same interactions</title>
+  <desc id="desc">User 1 selected D, A and C, in that order. The highlighted matrix row and graph edges preserve the items, while the sequence also preserves their order. Different encoders use these views to learn user and item embeddings for ranking.</desc>
+  <defs>
+    <style>
+      text { font: 22px Arial, sans-serif; text-anchor: middle; fill: #293441 }
+      .head { font-weight: bold; font-size: 23px }
+      .key { fill: #aa341d; font-weight: bold }
+      .white { fill: white; font-weight: bold }
+    </style>
+    <g id="vector">
+      <rect width="23" height="33" fill="#9e3421"/><rect x="25" width="23" height="33" fill="#f2b570"/>
+      <rect x="50" width="23" height="33" fill="#b6d4d9"/><rect x="75" width="23" height="33" fill="#286479"/>
+    </g>
+  </defs>
+  <rect width="600" height="400" fill="white"/>
+  <text x="300" y="39" style="font-size:28px;font-weight:bold">One history, three representations</text>
+  <g transform="translate(45 133)">
+    <text x="17 51 85 119" y="-12">ABCD</text>
+    <text x="-21" y="25" class="key">1</text>
+    <text x="-21" y="59">2</text><text x="-21" y="93">3</text>
+    <rect width="136" height="102" fill="#ebeef1"/>
+    <path fill="#c24420" d="M0 0H34V34H0Z M68 0H136V34H68Z"/>
+    <path fill="#38677c" d="M0 34H34V68H0Z M102 34H136V68H102Z M34 68H102V102H34Z"/>
+    <path d="M34 0V102 M68 0V102 M102 0V102 M0 34H136 M0 68H136" fill="none" stroke="white" stroke-width="3"/>
+  </g>
+  <text x="300" y="123" class="key">User 1</text>
+  <path d="M245 179H269 M261 171 269 179 261 187 M330 179H354 M346 171 354 179 346 187" fill="none" stroke="#99472b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#c24420">
+    <circle cx="219" cy="179" r="22"/><circle cx="300" cy="179" r="22"/><circle cx="381" cy="179" r="22"/>
+  </g>
+  <text x="219 300 381" y="187" class="white">DAC</text>
+  <g transform="translate(448 99)">
+    <path d="M0 75 111 0 M0 75 111 150 M0 135 111 50 M0 135 111 100" stroke="#6793a3" stroke-width="3"/>
+    <path d="M0 15 111 0 M0 15 111 100 M0 15 111 150" stroke="#c24420" stroke-width="5"/>
+    <g fill="#38677c" stroke="white" stroke-width="2">
+      <circle cy="15" r="20" fill="#c24420"/>
+      <circle cy="75" r="20"/><circle cy="135" r="20"/>
+      <circle cx="111" r="19"/><circle cx="111" cy="50" r="19"/>
+      <circle cx="111" cy="100" r="19"/><circle cx="111" cy="150" r="19"/>
+    </g>
+    <text y="23" class="white">1</text><text y="83" class="white">2</text><text y="143" class="white">3</text>
+    <text x="111" y="8" class="white">A</text><text x="111" y="58" class="white">B</text>
+    <text x="111" y="108" class="white">C</text><text x="111" y="158" class="white">D</text>
+  </g>
+  <text x="103" y="300" class="head">Matrix</text>
+  <text x="300" y="300" class="head">Sequence</text>
+  <text x="499" y="300" class="head">Graph</text>
+  <path d="M15 324H585" stroke="#dce2e5" stroke-width="2"/>
+  <use href="#vector" x="27" y="349"/>
+  <text x="219" y="373" class="head">Embeddings</text>
+  <path d="M313 365H364 M354 355 364 365 354 375" fill="none" stroke="#526275" stroke-width="3" stroke-linejoin="round"/>
+  <text x="481" y="373" class="head">Rank candidates</text>
+</svg>

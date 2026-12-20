@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="1024" viewBox="0 0 600 400" role="img" aria-labelledby="title desc">
+  <title id="title">One shortest-path question, three graph encodings</title>
+  <desc id="desc">An undirected graph, its edge list and its adjacency matrix all give the same answer. The shortest paths from B to D go via A or C. The edge AC is on neither path. This is an illustrative question, not a benchmark result.</desc>
+  <style>
+    text { font: 23px Arial, sans-serif; text-anchor: middle; fill: #223746 }
+    .bold { font-weight: bold }
+    .viaA { fill: #00756d }
+    .viaC { fill: #bf4918 }
+    .light { fill: #fff }
+    .faint { fill: #ecf0f3 }
+  </style>
+  <rect width="600" height="400" fill="white"/>
+  <text x="300" y="37" style="font-size:27px;font-weight:bold">How many shortest paths from B to D?</text>
+  <g transform="translate(111 168)">
+    <path d="M0 -76V76" stroke="#758491" stroke-width="4"/>
+    <path d="M-78 0 0 -76 78 0" stroke="#00756d" fill="none" stroke-width="7"/>
+    <path d="M-78 0 0 76 78 0" stroke="#d65b20" fill="none" stroke-width="7"/>
+    <g stroke="white" stroke-width="3" fill="#223746">
+      <circle cx="-78" r="23"/><circle cx="78" r="23"/>
+      <circle cy="-76" r="23" class="viaA"/><circle cy="76" r="23" class="viaC"/>
+    </g>
+    <text class="light bold" y="-68">A</text>
+    <text class="light bold" x="-78" y="8">B</text>
+    <text class="light bold" y="84">C</text>
+    <text class="light bold" x="78" y="8">D</text>
+  </g>
+  <g transform="translate(286 0)">
+    <text class="viaA bold" y="105">A — B</text>
+    <text class="viaA bold" y="141">A — D</text>
+    <text class="viaC bold" y="177">B — C</text>
+    <text class="viaC bold" y="213">C — D</text>
+    <text y="249">A — C</text>
+  </g>
+  <g transform="translate(409 101)">
+    <rect class="faint" width="160" height="160"/>
+    <path class="viaA" d="M40 0h40v40H40z M120 0h40v40h-40z M0 40h40v40H0z M0 120h40v40H0z"/>
+    <path class="viaC" d="M80 40h40v40H80z M40 80h40v40H40z M120 80h40v40h-40z M80 120h40v40H80z"/>
+    <path d="M0 80h40v40H0z M80 0h40v40H80z" fill="#657986"/>
+    <path d="M40 0V160 M80 0V160 M120 0V160 M0 40H160 M0 80H160 M0 120H160" stroke="white" stroke-width="3"/>
+    <text x="20 60 100 140" y="-10">ABCD</text>
+    <text x="-19" y="28">A</text><text x="-19" y="68">B</text>
+    <text x="-19" y="108">C</text><text x="-19" y="148">D</text>
+    <text x="20 60 100 140" y="28" class="light"><tspan fill="#516375">0</tspan>111</text>
+    <text x="20 60 100 140" y="68"><tspan fill="white">1</tspan>0<tspan fill="white">1</tspan>0</text>
+    <text x="20 60 100 140" y="108" class="light">11<tspan fill="#516375">0</tspan>1</text>
+    <text x="20 60 100 140" y="148"><tspan fill="white">1</tspan>0<tspan fill="white">1</tspan>0</text>
+  </g>
+  <text x="111" y="302" class="bold">Drawing</text>
+  <text x="286" y="302" class="bold">Edge list</text>
+  <text x="480" y="302" class="bold">Adjacency matrix</text>
+  <path d="M12 326H588" stroke="#d8e1e5" stroke-width="2"/>
+  <text x="88" y="374" class="bold">Two paths</text>
+  <text x="270" y="374" class="viaA bold" style="font-size:27px">B → A → D</text>
+  <text x="480" y="374" class="viaC bold" style="font-size:27px">B → C → D</text>
+</svg>

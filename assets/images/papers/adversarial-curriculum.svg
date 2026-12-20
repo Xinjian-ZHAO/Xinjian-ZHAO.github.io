@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="1024" viewBox="0 0 600 400" role="img" aria-labelledby="title desc">
+  <title id="title">A curriculum of increasingly similar negative samples</title>
+  <desc id="desc">In this toy example, the top graph has three extra edges across the hexagon. The negative examples below differ from it by three, two, then one missing edge. Dashes show what is missing, not actual edges. This illustrates the idea of controlling difficulty, not the algorithm's scoring rule.</desc>
+  <defs>
+    <g id="ring" stroke="#254254" stroke-width="4" fill="none">
+      <path d="M-68 0 -34 -58 34 -58 68 0 34 58 -34 58Z"/>
+    </g>
+    <g id="nodes" fill="#254254" stroke="white" stroke-width="2">
+      <circle cx="-68" r="9"/><circle cx="-34" cy="-58" r="9"/>
+      <circle cx="34" cy="-58" r="9"/><circle cx="68" r="9"/>
+      <circle cx="34" cy="58" r="9"/><circle cx="-34" cy="58" r="9"/>
+    </g>
+    <style>
+      text { font: 22px Arial, sans-serif; fill: #243b4c }
+      .present { stroke: #127a77; stroke-width: 5 }
+      .missing { stroke: #d6502d; stroke-width: 4; stroke-dasharray: 8 6 }
+      .bold { font-weight: bold }
+    </style>
+  </defs>
+  <rect width="600" height="400" fill="white"/>
+  <g transform="translate(102 88)">
+    <use href="#ring"/>
+    <path class="present" d="M-68 0H68 M-34 -58 34 58 M34 -58 -34 58"/>
+    <use href="#nodes"/>
+  </g>
+  <g transform="translate(207 0)">
+    <text y="56" class="bold" style="font-size:27px">Which negative looks</text>
+    <text y="90" class="bold" style="font-size:27px">most like the anchor?</text>
+    <path class="missing" d="M0 132H55"/>
+    <text x="69" y="139" style="fill:#a63219">Missing edge</text>
+  </g>
+  <path d="M18 175H582" stroke="#d8e1e5" stroke-width="2"/>
+  <g transform="translate(95 260)">
+    <use href="#ring"/>
+    <path class="missing" d="M-68 0H68 M-34 -58 34 58 M34 -58 -34 58"/>
+    <use href="#nodes"/>
+  </g>
+  <g transform="translate(300 260)">
+    <use href="#ring"/>
+    <path class="missing" d="M-34 -58 34 58 M34 -58 -34 58"/>
+    <path class="present" d="M-68 0H68"/>
+    <use href="#nodes"/>
+  </g>
+  <g transform="translate(505 260)">
+    <use href="#ring"/>
+    <path class="missing" d="M34 -58 -34 58"/>
+    <path class="present" d="M-68 0H68 M-34 -58 34 58"/>
+    <use href="#nodes"/>
+  </g>
+  <g text-anchor="middle" class="bold">
+    <text x="95" y="361">3 edits</text>
+    <text x="300" y="361">2 edits</text>
+    <text x="505" y="361">1 edit</text>
+  </g>
+  <path d="M100 383H500 M488 374 500 383 488 392" fill="none" stroke="#6c8490" stroke-width="3" stroke-linejoin="round"/>
+</svg>

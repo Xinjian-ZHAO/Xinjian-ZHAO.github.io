@@ -4,18 +4,24 @@ layout: compress
 {% include base_path %}
 {% assign research = site.data.research %}
 {% assign cuhksz = research.institutions.cuhksz %}
-{% assign casia = research.institutions.casia %}
-{% assign shlab = research.institutions.shlab %}
-{% assign cityu = research.institutions.cityu %}
-{% assign sdu = research.institutions.sdu %}
-{% assign asset_version = site.github.build_revision | default: '20261111-research-v12' %}
-{% capture cuhksz_inline %}<span class="institution-inline">{{ cuhksz.name }}&nbsp;<span class="institution-logo institution-logo-cuhksz" title="{{ cuhksz.short }} logo" aria-hidden="true"><span class="institution-logo-fallback">C</span><img src="{{ cuhksz.logo | relative_url }}" alt="" width="22" height="22" decoding="async"></span></span>{% endcapture %}
-{% capture casia_inline %}<span class="institution-inline">{{ casia.name }}&nbsp;<span class="institution-logo" title="{{ casia.short }} logo" aria-hidden="true"><span class="institution-logo-fallback">I</span><img src="{{ casia.logo | relative_url }}" alt="" width="22" height="22" decoding="async"></span></span>{% endcapture %}
-{% capture shlab_inline %}<span class="institution-inline">{{ shlab.name }}&nbsp;<span class="institution-logo institution-logo-wide" title="{{ shlab.short }} logo" aria-hidden="true"><span class="institution-logo-fallback">S</span><img src="{{ shlab.logo | relative_url }}" alt="" width="50" height="20" decoding="async"></span></span>{% endcapture %}
-{% capture cityu_inline %}<span class="institution-inline">{{ cityu.name }}&nbsp;<span class="institution-logo institution-logo-cityu" title="{{ cityu.short }} logo" aria-hidden="true"><span class="institution-logo-fallback">C</span><img src="{{ cityu.logo }}" alt="" width="36" height="22" decoding="async"></span></span>{% endcapture %}
-{% capture sdu_inline %}<span class="institution-inline">{{ sdu.name }}&nbsp;<span class="institution-logo institution-logo-sdu" title="{{ sdu.short }} logo" aria-hidden="true"><span class="institution-logo-fallback">S</span><img src="{{ sdu.logo | relative_url }}" alt="" width="22" height="22" decoding="async"></span></span>{% endcapture %}
-{% assign bio_primary = research.about.bio[0] | replace: cuhksz.name, cuhksz_inline | replace: casia.name, casia_inline | replace: shlab.name, shlab_inline %}
-{% assign bio_education = research.about.bio[1] | replace: cityu.name, cityu_inline | replace: sdu.name, sdu_inline %}
+{% assign asset_version = site.github.build_revision | default: '20261221-research-v13' %}
+{% assign bio_primary = research.about.bio[0] %}
+{% assign bio_education = research.about.bio[1] %}
+{% for entry in research.institutions %}
+  {% assign institution = entry[1] %}
+  {% assign words = institution.name | split: ' ' %}
+  {% capture institution_inline -%}
+    {%- for word in words -%}
+      {%- if forloop.last -%}
+        <span class="institution-tail">{{ word }}&nbsp;<span class="institution-logo institution-logo-{{ entry[0] }}" title="{{ institution.short }} logo" aria-hidden="true"><span class="institution-logo-fallback">{{ institution.short | slice: 0, 1 }}</span><img src="{{ institution.logo | relative_url }}" alt="" width="22" height="22" decoding="async"></span></span>
+      {%- else -%}
+        {{ word | append: ' ' }}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endcapture %}
+  {% assign bio_primary = bio_primary | replace: institution.name, institution_inline %}
+  {% assign bio_education = bio_education | replace: institution.name, institution_inline %}
+{% endfor %}
 <!doctype html>
 <html lang="{{ site.locale | slice: 0,2 }}" class="no-js">
   <head>
@@ -51,8 +57,8 @@ layout: compress
             {% assign names = research.profile.name | split: ' (' %}
             <h1>{{ names.first }} {% if names.size > 1 %}<span lang="zh">{{ names.last | remove: ')' }}</span>{% endif %}</h1>
             <p class="hero-role">{{ research.profile.current_role }} · {{ cuhksz.short }}</p>
-            <p class="hero-intro hero-intro-main hero-research"><strong>{{ research.profile.one_liner }}</strong> {% for paragraph in research.profile.intro %}{{ paragraph }} {% endfor %}</p>
             <p class="hero-intro hero-intro-main">{{ bio_primary }}{% if research.profile.expected_graduation %} I expect to graduate in {{ research.profile.expected_graduation }}.{% endif %} {{ bio_education }}</p>
+            <p class="hero-intro hero-intro-main hero-research"><strong>{{ research.profile.one_liner }}</strong> {% for paragraph in research.profile.intro %}{{ paragraph }} {% endfor %}</p>
             {% if research.profile.job_market %}
             <p class="hero-job-market">{{ research.profile.job_market }} <a href="mailto:{{ research.profile.email }}">{{ research.profile.email }}</a></p>
             {% endif %}
@@ -66,24 +72,30 @@ layout: compress
               {% endfor %}
             </div>
           </div>
-          <aside class="hero-photo reveal">
-            <img src="{{ research.profile.photo | relative_url }}" alt="{{ research.profile.name }} profile photo">
-          </aside>
+          <div class="hero-graph reveal" hidden>
+            <canvas width="720" height="720" role="img" aria-label="A network of nodes and edges forming a Möbius strip"></canvas>
+            <button type="button" class="graph-toggle" aria-label="Pause graph animation" title="Pause graph animation">
+              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                <path class="graph-pause" d="M4 3h3v10H4zm5 0h3v10H9z"/>
+                <path class="graph-play" d="M4 2.5 13 8 4 13.5Z"/>
+              </svg>
+            </button>
+          </div>
         </div>
       </section>
 
 
       <section class="section trajectory-section" id="research-map" aria-labelledby="trajectory-title">
         <div class="container section-content">
-          <div class="section-header reveal compact-header">
-            <p class="eyebrow section-title">Research Directions</p>
+          <div class="section-header reveal trajectory-heading">
+            <h2 class="eyebrow section-title">Research Directions</h2>
+            <img class="trajectory-root-illustration" src="{{ '/assets/images/research-sprig-v1.webp' | relative_url }}" alt="" width="96" height="64" loading="lazy" decoding="async" aria-hidden="true">
           </div>
 
           <article class="trajectory-tree" data-trajectory-tree>
             <header class="trajectory-root">
-              <h2 id="trajectory-title">{{ research.trajectory.trunk.title }}</h2>
+              <h3 id="trajectory-title">{{ research.trajectory.trunk.title }}</h3>
               <p>{{ research.trajectory.trunk.description }}</p>
-              <img class="trajectory-root-illustration" src="{{ '/assets/images/research-sprig-v1.webp' | relative_url }}" alt="" width="96" height="64" loading="lazy" decoding="async" aria-hidden="true">
             </header>
 
             {% assign branches = research.trajectory.branches %}
@@ -140,10 +152,15 @@ layout: compress
                       <marker id="trajectory-flow-arrow" viewBox="0 0 20 20" refX="13" refY="10" markerWidth="24" markerHeight="24" markerUnits="userSpaceOnUse" orient="auto">
                         <path d="M4 3L13 10L4 17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
                       </marker>
+                      <marker id="trajectory-return-arrow" viewBox="0 0 20 20" refX="13" refY="10" markerWidth="24" markerHeight="24" markerUnits="userSpaceOnUse" orient="auto">
+                        <path d="M4 3L13 10L4 17" stroke="var(--generation)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                      </marker>
                     </defs>
                     {% comment %}Two halves of ONE ellipse (rx=188, ry=150), sharing endpoints. Upper half: generation to representation; lower half: representation to generation. Arrowheads sit on exposed side arcs, outside both paper labels.{% endcomment %}
                     <path class="trajectory-loop-path" data-flow="generation-to-representation" d="M388 200A188 150 0 0 0 37.187 125A188 150 0 0 0 12 200" marker-mid="url(#trajectory-flow-arrow)" />
-                    <path class="trajectory-loop-path" data-flow="representation-to-generation" d="M12 200A188 150 0 0 0 362.813 275A188 150 0 0 0 388 200" marker-mid="url(#trajectory-flow-arrow)" />
+                    <path class="trajectory-loop-path" stroke="var(--generation)" data-flow="representation-to-generation" d="M12 200A188 150 0 0 0 362.813 275A188 150 0 0 0 388 200" marker-mid="url(#trajectory-return-arrow)" />
+                    <circle cx="12" cy="200" r="4" fill="currentColor" stroke="none"/>
+                    <circle cx="388" cy="200" r="4" fill="var(--generation)" stroke="none"/>
                   </svg>
                   {% for connection in research.trajectory.connections %}
                   {% assign connection_paper = research.papers | where: 'id', connection.paper_id | first %}
@@ -175,13 +192,23 @@ layout: compress
 
           <div class="papers-stack" id="publication-list">
             {% for paper in research.papers %}
+            {% assign figure_description = 'Framework figure' %}
+            {% assign figure_label = 'Figure' %}
+            {% if paper.image_kind == 'concept' %}
+              {% assign figure_label = 'Concept figure' %}
+              {% assign figure_description = 'AI-generated concept illustration' %}
+              {% if paper.image contains '.svg' %}{% assign figure_description = 'Concept diagram' %}{% endif %}
+            {% elsif paper.image_kind == 'theorem' %}
+              {% assign figure_label = 'Theorem 1' %}
+              {% assign figure_description = 'Theorem 1: InfoNCE Loss Bounds (arXiv, p. 5)' %}
+            {% endif %}
             <article class="paper-card" id="paper-{{ paper.id }}">
               {% if paper.legacy_anchor %}<span id="{{ paper.legacy_anchor }}" class="paper-anchor" aria-hidden="true"></span>{% endif %}
               <div class="paper-meta">
                 <span class="paper-number" aria-label="Publication {{ forloop.index }}">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
                 <div class="paper-teaser">
                   {% if paper.image %}
-                  <a class="paper-figure-link" href="{{ paper.image | relative_url }}" target="_blank" rel="noopener noreferrer" aria-label="View enlarged figure for {{ paper.title | escape }}" title="{% if paper.image_kind == 'concept' %}AI-generated concept illustration{% else %}Framework figure{% endif %} · Click to enlarge">
+                  <a class="paper-figure-link" href="{{ paper.image | relative_url }}" target="_blank" rel="noopener noreferrer" aria-label="View enlarged figure for {{ paper.title | escape }}" title="{{ figure_description }} · Click to enlarge">
                     <img src="{{ paper.image | relative_url }}" alt="{{ paper.image_alt | default: paper.teaser_caption | default: paper.title | escape }}" width="{{ paper.image_width | default: 1536 }}" height="{{ paper.image_height | default: 1024 }}" loading="lazy" decoding="async">
                   </a>
                   {% else %}
@@ -212,7 +239,7 @@ layout: compress
                   <a href="{{ paper.url }}" target="_blank" rel="noopener noreferrer">Paper</a>
                   {% endif %}
                   {% if paper.image %}
-                  <a class="paper-figure-action" href="{{ paper.image | relative_url }}" target="_blank" rel="noopener noreferrer" title="{% if paper.image_kind == 'concept' %}AI-generated concept illustration, not an original paper figure{% else %}View full-size framework figure{% endif %}">{% if paper.image_kind == 'concept' %}Concept figure{% else %}Figure{% endif %} ↗</a>
+                  <a class="paper-figure-action" href="{{ paper.image | relative_url }}" target="_blank" rel="noopener noreferrer" title="{{ figure_description }} · Click to enlarge">{{ figure_label }} ↗</a>
                   {% endif %}
                 </div>
               </div>

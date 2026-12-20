@@ -6,7 +6,6 @@ profile:
   advisor: "Advised by Prof. Tianshu Yu"
   advisor_name: "Prof. Tianshu Yu"
   advisor_url: "https://mypage.cuhk.edu.cn/academics/yutianshu/"
-  photo: "/images/profile.png"
   one_liner: "My research explores the interplay between representation learning and generative modeling."
   intro:
     - "I study how generative models learn useful representations and how those representations guide reasoning and generation, with applications in AI for Science and beyond."
@@ -30,7 +29,8 @@ institutions:
   cityu:
     name: "City University of Hong Kong"
     short: "CityUHK"
-    logo: "https://template.cityu.edu.hk/template/v2/logo/CityU/CityU_Vertical_Logo_CMYK.svg"
+    # City University of Hong Kong logo, mirrored from https://en.wikipedia.org/wiki/File:CityU_logo.svg
+    logo: "/assets/images/institutions/cityu.svg"
   sdu:
     name: "Shandong University"
     short: "SDU"
@@ -50,7 +50,7 @@ hero_links:
 
 about:
   bio:
-    - "At The Chinese University of Hong Kong, Shenzhen, I am fortunate to work under the guidance of <a href=\"https://mypage.cuhk.edu.cn/academics/yutianshu/\" target=\"_blank\" rel=\"noopener noreferrer\">Prof. Tianshu Yu</a>, and I am deeply grateful for his mentorship and support. My doctoral research began with graph representation learning and now explores how models use visual and molecular information to reason about complex structures. I have also worked as a research intern at Shanghai Artificial Intelligence Laboratory and as a visiting student at the Institute of Automation, Chinese Academy of Sciences, hosted by <a href=\"https://people.ucas.ac.cn/~shuwu\" target=\"_blank\" rel=\"noopener noreferrer\">Prof. Shu Wu</a>."
+    - "At The Chinese University of Hong Kong, Shenzhen, I am fortunate to work under the guidance of <a href=\"https://mypage.cuhk.edu.cn/academics/yutianshu/\" target=\"_blank\" rel=\"noopener noreferrer\">Prof. Tianshu Yu</a>, and I am deeply grateful for his mentorship and support. I have also worked as a research intern at Shanghai Artificial Intelligence Laboratory and as a visiting student at the Institute of Automation, Chinese Academy of Sciences, hosted by <a href=\"https://people.ucas.ac.cn/~shuwu\" target=\"_blank\" rel=\"noopener noreferrer\">Prof. Shu Wu</a>."
     - "Before my PhD, I completed an M.S. in Data Science at City University of Hong Kong under the supervision of <a href=\"https://rguo12.github.io/\" target=\"_blank\" rel=\"noopener noreferrer\">Prof. Ruocheng Guo</a> and a B.S. in Computer Science at Shandong University under the supervision of <a href=\"https://xuemengsong.github.io/\" target=\"_blank\" rel=\"noopener noreferrer\">Prof. Xuemeng Song</a>."
 
 research_themes:
@@ -117,8 +117,8 @@ papers:
     tags: ["Molecular ML", "MLLM", "Embedding"]
 
   - id: "vision-power"
-    image: "/assets/images/papers/vision-power-v2.webp"
-    image_alt: "Small and large graphs share the same global pattern of two dense communities connected by a single bridge."
+    image: "/assets/images/papers/vision-power.svg"
+    image_alt: "Three visual puzzles compare one cycle with two triangles, graphs with and without a bridge and cut vertices, and separate versus fused loops."
     image_kind: "concept"
     title: "The Underappreciated Power of Vision Models for Graph Structural Understanding"
     authors: "Xinjian Zhao, Wei Pang, Zhongkai Xue, Xiangru Jian, Lei Zhang, Yaoyao Xu, Xiaozhuang Song, Shu Wu, Tianshu Yu"
@@ -131,14 +131,14 @@ papers:
     links:
       - label: "Paper"
         url: "https://arxiv.org/pdf/2510.24788"
-    contribution: "Inspired by how scientists read graph drawings, we first show that vision models can learn to recognize global structure from images alone. We then introduce GraphAbstract, a challenging benchmark grounded in graph theory, and show that these models generalize to much larger graphs."
+    contribution: "Inspired by how scientists read graph drawings, we first show that vision models can learn global structure from images alone. On GraphAbstract, our graph-theory benchmark, they recognize topology and symmetry even in much larger graphs."
     why_it_matters: "It opens a practical route to leverage mature vision architectures for graph reasoning tasks."
     trajectory_relation: "This paper extends the GraphOmni diagnosis into model-side evidence about where structural reasoning emerges."
     tags: ["Vision Models", "Structural Reasoning", "NeurIPS"]
 
   - id: "vision-graphs-survey"
-    image: "/assets/images/papers/vision-graphs-survey-v1.webp"
-    image_alt: "Concept illustration of graph images supporting reasoning and representation learning."
+    image: "/assets/images/papers/vision-graphs-survey.svg"
+    image_alt: "Two graph images reveal a carboxyl group in benzoic acid and a bridge joining two network communities."
     image_kind: "concept"
     title: "When Vision Meets Graphs: A Survey on Graph Reasoning and Learning"
     authors: "Xinjian Zhao, Wei Pang, Zhixuan Yu, Xiangru Jian, Xiaozhuang Song, Yaoyao Xu, Zhongkai Xue, Dingshuo Chen, Shu Wu, Philip Torr, Tianshu Yu"
@@ -157,7 +157,7 @@ papers:
     tags: ["Survey", "Vision", "Graph ML"]
 
   - id: "distributional-layouts"
-    image: "/assets/images/papers/distributional-layouts-v1.webp"
+    image: "/assets/images/papers/distributional-layouts-v2.webp"
     image_alt: "Concept illustration of physical graph layouts and edge distributions for representation learning."
     image_kind: "concept"
     title: "Graph Learning with Distributional Edge Layouts"
@@ -177,8 +177,8 @@ papers:
     tags: ["Graph Representation", "Robustness", "KDD"]
 
   - id: "adversarial-curriculum"
-    image: "/assets/images/papers/adversarial-curriculum-v1.webp"
-    image_alt: "Concept illustration of progressively harder graph pairs for contrastive learning."
+    image: "/assets/images/papers/adversarial-curriculum.svg"
+    image_alt: "An anchor graph and three illustrative negatives with three, two, and one missing edges, shown with dashed lines."
     image_kind: "concept"
     title: "Adversarial Curriculum Graph Contrastive Learning with Pair-wise Augmentation"
     authors: "Xinjian Zhao, Liang Zhang, Yang Liu, Ruocheng Guo, Xiangyu Zhao"
@@ -196,8 +196,8 @@ papers:
     tags: ["Contrastive Learning", "Robustness", "Preprint"]
 
   - id: "embedding-survey"
-    image: "/assets/images/papers/embedding-survey-v1.webp"
-    image_alt: "Concept illustration connecting interaction data, embeddings and recommendation."
+    image: "/assets/images/papers/embedding-survey.svg"
+    image_alt: "User 1 chose D, A, then C. A matrix and a graph record the same choices while a sequence preserves their order."
     image_kind: "concept"
     legacy_anchor: "work-embedding-survey"
     title: "Embedding in Recommender Systems: A Survey"
@@ -214,8 +214,8 @@ papers:
     tags: ["Representation Learning", "Recommendation", "Survey"]
 
   - id: "graphomni"
-    image: "/assets/images/papers/graphomni-v1.webp"
-    image_alt: "Concept illustration of graph formats and prompts in a reasoning benchmark."
+    image: "/assets/images/papers/graphomni.svg"
+    image_alt: "A drawing, edge list and adjacency matrix encode the same graph. Both shortest paths from B to D take two steps, through A or C."
     image_kind: "concept"
     title: "GraphOmni: A Comprehensive and Extensible Benchmark Framework for Large Language Models on Graph-theoretic Tasks"
     authors: "Hao Xu*, Xiangru Jian*, Xinjian Zhao*, Wei Pang*, Chao Zhang, Suyuchen Wang, Qixin Zhang, Zhengyuan Dong, Joao Monteiro, Bang Liu, Qiuzhuang Sun, Tianshu Yu"
@@ -234,9 +234,11 @@ papers:
     tags: ["LLM", "Graph Reasoning", "Benchmark"]
 
   - id: "spectral-augmentation"
-    image: "/assets/images/papers/spectral-augmentation-v1.webp"
-    image_alt: "Concept illustration comparing spectral changes and edge perturbations for contrastive learning."
-    image_kind: "concept"
+    image: "/assets/images/papers/spectral-theorem.png"
+    image_width: 1624
+    image_height: 652
+    image_alt: "Theorem 1 bounds the InfoNCE loss for a k-layer GNN under local topological perturbations."
+    image_kind: "theorem"
     title: "Rethinking Spectral Augmentation for Contrast-based Graph Self-Supervised Learning"
     authors: "Xiangru Jian*, Xinjian Zhao*, Wei Pang*, Chaolong Ying, Yimu Wang, Yaoyao Xu, Tianshu Yu"
     venue_full: "Transactions on Machine Learning Research"
@@ -248,13 +250,15 @@ papers:
     links:
       - label: "Paper"
         url: "https://openreview.net/pdf?id=HjpD5kpfa3"
+      - label: "arXiv · p. 5"
+        url: "https://arxiv.org/pdf/2405.19600v2#page=5"
     contribution: "For shallow GNNs, how much you perturb a graph can matter more than which spectral components you change."
     why_it_matters: "It improves SSL stability and reduces trial-and-error in representation learning pipelines."
     trajectory_relation: "This contributes mechanistic understanding in my branch on efficient, principled representation learning."
     tags: ["Graph SSL", "Spectral Methods", "TMLR"]
 
   - id: "protein-negative-mining"
-    image: "/assets/images/papers/protein-negative-mining-v1.webp"
+    image: "/assets/images/papers/protein-negative-mining-v2.webp"
     image_alt: "Concept illustration of negative protein pairs guiding representation learning."
     image_kind: "concept"
     title: "Boosting Protein Language Models with Negative Sample Mining"
@@ -274,7 +278,7 @@ papers:
     tags: ["AI4Science", "Protein LM", "ECML-PKDD"]
 
   - id: "forge-manufacturing"
-    image: "/assets/images/papers/forge-manufacturing-v1.webp"
+    image: "/assets/images/papers/forge-manufacturing-v2.webp"
     image_alt: "Concept illustration of workpiece, surface and assembly evaluation in manufacturing."
     image_kind: "concept"
     title: "FORGE: Fine-grained Multimodal Evaluation for Manufacturing Scenarios"
@@ -297,7 +301,7 @@ papers:
     tags: ["Manufacturing", "MLLM", "Benchmark"]
 
   - id: "persistent-homology-pooling"
-    image: "/assets/images/papers/persistent-homology-pooling-v1.webp"
+    image: "/assets/images/papers/persistent-homology-pooling-v2.webp"
     image_alt: "Concept illustration of topological information guiding graph pooling."
     image_kind: "concept"
     title: "Boosting Graph Pooling with Persistent Homology"
@@ -319,16 +323,16 @@ papers:
 trajectory:
   trunk:
     title: "Representation ↔ Generation"
-    description: "Learning methods for scientific discovery and real-world problems."
+    description: "How can generative models learn better representations, and how can those representations guide generation?"
   branches:
     - title: "Representation"
       icon: "structure"
       period: "01 / REPRESENTATION LEARNING"
-      focus: "How can models learn useful representations of complex structures?"
+      focus: "Learning structure from graphs, images and sequences."
       nodes:
         - paper_id: "distributional-layouts"
           label: "DEL"
-          one_line: "Structural representations from physical response distributions."
+          one_line: "Using physical layouts to encode graph structure."
         - paper_id: "vision-power"
           label: "Vision Models / GraphAbstract"
           one_line: "Can visual intelligence recognize graph structure across scales?"
@@ -341,7 +345,7 @@ trajectory:
     - title: "Generation"
       icon: "generation"
       period: "02 / GENERATION & REASONING"
-      focus: "How can representations and learning methods improve generation and reasoning?"
+      focus: "Reasoning about graphs, molecules and synthesis routes."
       nodes:
         - anchor: "work-loopmol"
           label: "Closed-Loop Molecular Design"
@@ -351,7 +355,7 @@ trajectory:
           one_line: "A benchmark for diagnosing graph reasoning capabilities."
         - anchor: "work-chemopd"
           label: "ChemOPD"
-          one_line: "On-policy distillation for chemical reasoning."
+          one_line: "Distilling multiple teachers into one model for chemical reasoning."
         - anchor: "work-aot-star"
           label: "AOT*"
           one_line: "LLM-guided tree search for synthesis planning."
@@ -360,11 +364,11 @@ trajectory:
       diagram_label: "Representation ← Generation"
       paper_id: "molemb"
       label: "MolEmb"
-      description: "Adapting generative models into representation learners."
+      description: "Turn a generative model into a molecular encoder."
     - title: "Representation → Generation"
       paper_id: "latent-jepa"
       label: "Latent JEPA"
-      description: "Learning predictive representations for reasoning and generation."
+      description: "Predict future states to guide chemical reasoning."
 
 cross_paper_insights:
   - title: "Reliable progress needs capability decomposition."
@@ -377,6 +381,16 @@ cross_paper_insights:
     detail: "AI4Science applications show that structure-aware strategies can improve data efficiency and scientific validity in new domains."
 
 additional_works:
+  - id: "work-chemopd"
+    teaser_label: "Chemical Reasoning"
+    tags: ["Distillation", "Reasoning", "AI4Science"]
+    title: "ChemOPD: Multi-Teacher On-Policy Distillation for Multi-Task Chemical Reasoning"
+    venue: "International Conference on Learning Representations"
+    venue_abbr: "ICLR"
+    year: 2027
+    url: "https://arxiv.org/abs/2609.33838"
+    authors: "Yaoyao Xu, Xinjian Zhao, Xiaozhuang Song, Xuemin Chen, Tianshu Yu"
+    contribution: "Bring complementary chemical specialists into one student through task-affinity-aware, multi-teacher on-policy distillation."
   - id: "work-taper"
     title: "TAPER: Task-Adaptive Pairwise Energy Regularization for Graph Neural Networks"
     authors: "Zhixuan Yu, Xinjian Zhao, Tianshu Yu"
@@ -411,15 +425,6 @@ additional_works:
     url: "https://arxiv.org/abs/2608.22967"
     authors: "Yaoyao Xu, Xinjian Zhao, Lei Bai, Tianshu Yu"
     contribution: "Turn molecular generation into feedback-driven search: an LLM surrogate uses optimization history to guide the next round toward better candidates."
-  - id: "work-chemopd"
-    teaser_label: "Chemical Reasoning"
-    tags: ["Distillation", "Reasoning", "AI4Science"]
-    title: "ChemOPD: Affinity-Guided Multi-Teacher On-Policy Distillation for Chemical Reasoning"
-    venue: "Preprint"
-    year: 2026
-    url: "https://arxiv.org/abs/2609.33838"
-    authors: "Yaoyao Xu, Xinjian Zhao, Xiaozhuang Song, Xuemin Chen, Tianshu Yu"
-    contribution: "Bring complementary chemical specialists into one student through task-affinity-aware, multi-teacher on-policy distillation."
   - id: "work-ht-gnn"
     teaser_label: "Temporal Graph Learning"
     tags: ["Temporal Graphs", "Industrial Applications"]
