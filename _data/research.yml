@@ -207,10 +207,22 @@ papers:
     accent: "#0b7285"
     teaser_label: "Graph Reasoning Diagnostics"
     teaser_caption: "Graph-theoretic capabilities of LLM systems"
+    # ICLR 2026, Sec. 2 and Tables 1–2. Queries include encoding and prompt variants.
+    benchmark_stats:
+      - {value: "241,726", label: "queries"}
+      - {value: "6", label: "tasks"}
+      - {value: "7", label: "graph types"}
+      - {value: "7", label: "encodings"}
+      - {value: "9", label: "prompt strategies"}
     links:
       - label: "Paper"
         url: "https://openreview.net/forum?id=dc8Kf2g0KC"
-    contribution: "Graph reasoning is not just about the model: GraphOmni exposes how input representations and prompting choices shape performance."
+      - label: "Dataset"
+        url: "https://huggingface.co/datasets/G-A-I/GraphOmni"
+      - label: "Code"
+        url: "https://github.com/GAI-Community/GraphOmni"
+    # Table 11, hard split: shortest path 28.31 → 72.53; triangle counting 4.45 → 4.73.
+    contribution: "On hard problems, scaling Qwen2.5 from 7B to 72B raised accuracy by 44.2 percentage points for finding shortest paths but just 0.3 points for counting triangles."
     why_it_matters: "It provides a more reliable basis for comparing model families and choosing where algorithmic effort should go."
     trajectory_relation: "This work establishes the evaluation spine for my later studies on structure understanding and model bias."
     tags: ["LLM", "Graph Reasoning", "Benchmark"]
@@ -310,12 +322,23 @@ papers:
     accent: "#8f5b2e"
     teaser_label: "Manufacturing MLLMs"
     teaser_caption: "Fine-grained multimodal evaluation in industrial scenarios"
+    # Paper Sec. 3.1: full dataset. Project website: 947 + 830 + 1,543 evaluation cases.
+    benchmark_stats:
+      - {value: "≈12,000", label: "samples"}
+      - {value: "3,320", label: "evaluation cases"}
+      - {value: "3", label: "inspection tasks"}
+      - {value: "18", label: "models tested"}
     links:
       - label: "Paper"
         url: "https://arxiv.org/abs/2604.07413"
       - label: "Website"
         url: "https://ai4manufacturing.github.io/forge-web/"
-    contribution: "General multimodal ability does not guarantee manufacturing expertise: FORGE exposes domain-knowledge gaps that limit industrial understanding."
+      - label: "Dataset"
+        url: "https://huggingface.co/datasets/AI4Manufacturing/forge"
+      - label: "Code"
+        url: "https://github.com/AI4Manufacturing/FORGE"
+    # Secs. 4.3 and 4.5, Fig. 6: +90.8% relative accuracy on held-out WorkVeri three-view.
+    contribution: "Models could locate parts but struggled to tell similar variants apart. Fine-tuning on FORGE nearly doubled a 3B model’s accuracy on three-view part verification for unseen product categories."
     why_it_matters: "It provides a realistic evaluation and adaptation pathway for multimodal models in industrial environments."
     trajectory_relation: "This work extends my interest in graph-augmented intelligence and structured evaluation into high-value manufacturing scenarios."
     tags: ["Manufacturing", "MLLM", "Benchmark"]
@@ -352,7 +375,7 @@ trajectory:
           one_line: "Using LLM surrogates and oracle feedback to guide molecular generation."
         - paper_id: "graphomni"
           label: "GraphOmni"
-          one_line: "A benchmark for diagnosing graph reasoning capabilities."
+          one_line: "Benchmarking how graph encodings and prompts affect LLM reasoning."
         - anchor: "work-chemopd"
           label: "ChemOPD"
           one_line: "Distilling multiple teachers into one model for chemical reasoning."

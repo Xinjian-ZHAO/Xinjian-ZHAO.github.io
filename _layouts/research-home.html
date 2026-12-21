@@ -4,7 +4,7 @@ layout: compress
 {% include base_path %}
 {% assign research = site.data.research %}
 {% assign cuhksz = research.institutions.cuhksz %}
-{% assign asset_version = site.github.build_revision | default: '20261221-research-v14' %}
+{% assign asset_version = site.github.build_revision | default: '20261221-research-v15' %}
 {% assign bio_primary = research.about.bio[0] %}
 {% assign bio_education = research.about.bio[1] %}
 {% for entry in research.institutions %}
@@ -231,6 +231,13 @@ layout: compress
                   <p class="paper-venue{% if paper.venue_full == 'Preprint' %} is-preprint{% endif %}">{% if paper.venue_display %}{% if paper.venue_emphasis %}{% capture emphasized_venue %}<strong><em>{{ paper.venue_emphasis }}</em></strong>{% endcapture %}{{ paper.venue_display | replace: paper.venue_emphasis, emphasized_venue }}{% else %}{{ paper.venue_display }}{% endif %}{% else %}{{ paper.venue_full | default: paper.venue }}{% if paper.venue_abbr %} <strong><em>({{ paper.venue_abbr }})</em></strong>{% endif %}, {{ paper.year }}{% endif %}</p>
                 </header>
 
+                {% if paper.benchmark_stats %}
+                <ul class="benchmark-stats" aria-label="Benchmark overview">
+                  {% for stat in paper.benchmark_stats %}
+                  <li><strong>{{ stat.value | escape }}</strong> {{ stat.label | escape }}</li>
+                  {% endfor %}
+                </ul>
+                {% endif %}
                 <p class="paper-contribution">{{ paper.contribution }}</p>
                 <div class="paper-links">
                   {% if paper.links %}
