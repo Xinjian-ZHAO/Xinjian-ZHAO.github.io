@@ -211,7 +211,7 @@ layout: compress
                 <span class="paper-number" aria-label="Publication {{ forloop.index }}">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
                 <div class="paper-teaser">
                   {% if paper.image %}
-                  {% assign figure_url = paper.image | relative_url | append: '?v=' | append: asset_version %}
+                  {% assign figure_url = paper.image | relative_url %}
                   <a class="paper-figure-link" href="{{ figure_url }}" target="_blank" rel="noopener noreferrer" aria-label="View enlarged figure for {{ paper.title | escape }}" title="{{ figure_description }} · Click to enlarge">
                     <img src="{{ figure_url }}" alt="{{ paper.image_alt | default: paper.teaser_caption | default: paper.title | escape }}" width="{{ paper.image_width | default: 1536 }}" height="{{ paper.image_height | default: 1024 }}" loading="lazy" decoding="async">
                   </a>
